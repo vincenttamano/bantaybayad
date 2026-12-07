@@ -163,9 +163,9 @@ export default function Landing() {
             <p className="text-2xl font-extrabold text-primary mt-1">₱0</p>
             <p className="text-[10px] text-text-muted mb-3">{t.perMonth}</p>
             <ul className="space-y-1.5 text-[11px] text-text-secondary">
-              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-accent-green" /> Up to ₱10,000/day</li>
-              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-accent-green" /> 2.5% per deal</li>
-              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-accent-green" /> {t.firstThree}</li>
+              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-accent-green shrink-0" /> Up to ₱10,000/day</li>
+              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-accent-green shrink-0" /> 1.5% fee (0.5% on ₱15k+)</li>
+              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-accent-green shrink-0" /> {t.firstThree}</li>
             </ul>
           </div>
           {/* Premium */}
@@ -177,9 +177,9 @@ export default function Landing() {
             <p className="text-2xl font-extrabold text-white mt-1">₱299</p>
             <p className="text-[10px] text-white/60 mb-3">{t.perMonth}</p>
             <ul className="space-y-1.5 text-[11px] text-white/80">
-              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-secondary" /> Up to ₱50,000/day</li>
-              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-secondary" /> 2.5% per deal</li>
-              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-secondary" /> {t.firstThree}</li>
+              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-secondary shrink-0" /> Up to ₱50,000/day</li>
+              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-secondary shrink-0" /> 1.0% fee (0.5% on ₱15k+)</li>
+              <li className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-secondary shrink-0" /> 10 free deals/month</li>
             </ul>
           </div>
         </div>
