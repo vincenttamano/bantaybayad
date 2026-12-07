@@ -70,13 +70,17 @@ export default function ReVerify() {
       setProgress(100);
       streamRef.current?.getTracks().forEach((t) => t.stop());
 
-      const ok = transitionTransaction(
-        id,
-        'REVERIFIED',
-        `Identity re-verified via biometric liveness scan`
-      );
+      const ok = txn?.status === 'REVERIFIED'
+        ? true
+        : transitionTransaction(
+            id,
+            'REVERIFIED',
+            `Identity re-verified via biometric liveness scan`
+          );
       if (ok) {
         setPhase('done');
+      } else {
+        setPhase('ready');
       }
     } catch {
       clearInterval(interval);
@@ -103,7 +107,7 @@ export default function ReVerify() {
     <div className="p-3.5 sm:p-4 space-y-3 pb-6">
       <div className="flex items-center gap-2 mb-1">
         <button
-          onClick={() => navigate(`/transaction/${id}`)}
+          onClick={() => navigate(`/transaction/${id}?role=${effectiveRole}`)}
           className="w-8 h-8 rounded-xl bg-surface-alt flex items-center justify-center hover:bg-border transition-all shrink-0 active:scale-95"
         >
           <ArrowLeft className="w-4 h-4 text-text-secondary" />
@@ -213,9 +217,9 @@ export default function ReVerify() {
             className="w-full text-xs font-bold"
             onClick={() => {
               if (isBuyer) {
-                navigate(`/deposit/${id}`);
+                navigate(`/deposit/${id}?role=${effectiveRole}`);
               } else {
-                navigate(`/transaction/${id}`);
+                navigate(`/transaction/${id}?role=${effectiveRole}`);
               }
             }}
           >

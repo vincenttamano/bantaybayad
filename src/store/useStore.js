@@ -134,7 +134,7 @@ const useStore = create((set, get) => ({
     }
   },
 
-  transitionTransaction: (id, newStatus, label) => {
+  transitionTransaction: (id, newStatus, label, extraUpdates = {}) => {
     const state = get();
     const txn = state.transactions.find((t) => t.id === id);
     if (!txn) return false;
@@ -145,9 +145,10 @@ const useStore = create((set, get) => ({
       return false;
     }
 
+    const now = new Date().toISOString();
     const timelineEntry = {
       status: newStatus,
-      time: new Date().toISOString(),
+      time: now,
       label: label || `Status changed to ${newStatus}`,
     };
 
@@ -157,9 +158,10 @@ const useStore = create((set, get) => ({
         if (t.id === id) {
           updatedTxn = {
             ...t,
+            ...extraUpdates,
             status: newStatus,
-            updatedAt: new Date().toISOString(),
-            timeline: [...t.timeline, timelineEntry],
+            updatedAt: now,
+            timeline: [...(t.timeline || []), timelineEntry],
           };
           return updatedTxn;
         }
@@ -184,26 +186,45 @@ const useStore = create((set, get) => ({
     return true;
   },
 
-  // Merge remote updates from another tab, phone, or cloud
+  // Merge remote updates from another tab, phone, or cloud (never regress to older state)
   mergeRemoteTransaction: (remoteTxn) => {
     if (!remoteTxn || !remoteTxn.id) return;
+    let changed = false;
+
     set((state) => {
-      const exists = state.transactions.some((t) => t.id === remoteTxn.id);
-      let nextTransactions;
-      if (exists) {
-        nextTransactions = state.transactions.map((t) => {
-          if (t.id === remoteTxn.id) {
-            // Keep if remote is newer or has progressed
-            return { ...t, ...remoteTxn };
-          }
-          return t;
-        });
+      const existing = state.transactions.find((t) => t.id === remoteTxn.id);
+      if (existing) {
+        const localTime = new Date(existing.updatedAt || existing.createdAt || 0).getTime();
+        const remoteTime = new Date(remoteTxn.updatedAt || remoteTxn.createdAt || 0).getTime();
+
+        // Ignore stale or identical snapshots
+        if (remoteTime < localTime) {
+          return state;
+        }
+        if (
+          remoteTime === localTime &&
+          remoteTxn.status === existing.status &&
+          remoteTxn.courierStatus === existing.courierStatus &&
+          (remoteTxn.timeline?.length || 0) <= (existing.timeline?.length || 0)
+        ) {
+          return state;
+        }
+
+        changed = true;
+        return {
+          transactions: state.transactions.map((t) =>
+            t.id === remoteTxn.id ? { ...t, ...remoteTxn } : t
+          ),
+        };
       } else {
-        nextTransactions = [remoteTxn, ...state.transactions];
+        changed = true;
+        return { transactions: [remoteTxn, ...state.transactions] };
       }
-      return { transactions: nextTransactions };
     });
-    saveState(get());
+
+    if (changed) {
+      saveState(get());
+    }
   },
 
   // Plan

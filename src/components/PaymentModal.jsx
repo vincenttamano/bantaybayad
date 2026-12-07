@@ -70,17 +70,20 @@ export default function PaymentModal({ isOpen, onClose, txn, onPaymentSuccess })
     setPhase('processing');
     try {
       await processPayment(selectedMethod.name, totalAmount);
-      const ok = transitionTransaction(txn.id, 'FUNDED', `Funds vaulted in escrow via ${selectedMethod.name}`);
-      if (ok) {
-        updateTransaction(txn.id, {
-          paymentMethod: selectedMethod.name,
-          fee: fee,
-        });
-        if ((user.freeTxUsed || 0) < 3) {
+      const ok = transitionTransaction(
+        txn.id,
+        'FUNDED',
+        `Funds vaulted in escrow via ${selectedMethod.name}`,
+        { paymentMethod: selectedMethod.name, fee }
+      );
+      if (ok || txn.status === 'FUNDED') {
+        if (ok && (user.freeTxUsed || 0) < 3) {
           useFreeTx();
         }
         setPhase('success');
         if (onPaymentSuccess) onPaymentSuccess();
+      } else {
+        setPhase('qr');
       }
     } catch (err) {
       console.error(err);

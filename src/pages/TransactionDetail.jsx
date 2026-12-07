@@ -87,46 +87,50 @@ export default function TransactionDetail() {
   // Resolve txn immediately: either from local list or from synchronously decoded URL payload
   const txn = transactions.find((t) => t.id === id) || (decodedFromUrl?.id === id ? decodedFromUrl : null);
 
+  const latestUpdatedAtRef = React.useRef(txn?.updatedAt || null);
+  useEffect(() => {
+    latestUpdatedAtRef.current = txn?.updatedAt || null;
+  }, [txn?.updatedAt]);
+
   // Real-time Cloud + SSE + Local Cross-Device Synchronization
+  // Note: depends ONLY on [id] so SSE & polling never tear down on local state updates
   useEffect(() => {
     if (!id) return;
 
-    // 1. Subscribe to local broadcast channel (for dual screen / cross tab)
-    const unsubLocal = subscribeLocalUpdates((remote) => {
-      if (remote && remote.id === id) {
+    const applyRemote = (remote) => {
+      if (!remote || remote.id !== id) return;
+      const remoteTime = new Date(remote.updatedAt || remote.createdAt || 0).getTime();
+      const localTime = new Date(latestUpdatedAtRef.current || 0).getTime();
+      if (remoteTime > localTime || !latestUpdatedAtRef.current) {
         setIsSyncing(true);
         mergeRemoteTransaction(remote);
-        setTimeout(() => setIsSyncing(false), 800);
+        setTimeout(() => setIsSyncing(false), 600);
       }
-    });
+    };
+
+    // 0. Immediate cloud pull on mount so scanned QR devices catch up instantly
+    fetchFromCloudStore(id).then(applyRemote).catch(() => {});
+
+    // 1. Subscribe to local broadcast channel (for dual screen / cross tab)
+    const unsubLocal = subscribeLocalUpdates(applyRemote);
 
     // 2. Subscribe to real-time Server-Sent Events (SSE) across physical devices
-    const unsubSSE = subscribeRemoteRealtime(id, (remote) => {
-      if (remote && remote.id === id) {
-        setIsSyncing(true);
-        mergeRemoteTransaction(remote);
-        setTimeout(() => setIsSyncing(false), 800);
-      }
-    });
+    const unsubSSE = subscribeRemoteRealtime(id, applyRemote);
 
-    // 3. Fallback polling every 2.5s for devices with constrained mobile data
+    // 3. Fallback polling every 2s for devices with constrained mobile data
     const pollInterval = setInterval(async () => {
       try {
         const remote = await fetchFromCloudStore(id);
-        if (remote && remote.updatedAt && remote.updatedAt !== txn?.updatedAt) {
-          setIsSyncing(true);
-          mergeRemoteTransaction(remote);
-          setTimeout(() => setIsSyncing(false), 800);
-        }
+        applyRemote(remote);
       } catch (e) {}
-    }, 2500);
+    }, 2000);
 
     return () => {
       unsubLocal();
       unsubSSE();
       clearInterval(pollInterval);
     };
-  }, [id, txn?.updatedAt, mergeRemoteTransaction]);
+  }, [id, mergeRemoteTransaction]);
 
   // Manual force sync action for live presentations
   const handleManualSync = async () => {
@@ -194,17 +198,16 @@ export default function TransactionDetail() {
   const formatCurrency = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2 });
   const totalAmount = txn.price + (txn.fee || 0);
 
-  // Seller books courier
+  // Seller books courier (atomic transition + courier metadata)
   const handleBookCourier = async () => {
     setBookingCourier(true);
     try {
       const result = await bookCourier('Iloilo Business Park Hub, Mandurriao', 'Jaro, Iloilo City Customer', txn.itemName);
-      updateTransaction(id, {
+      transitionTransaction(id, 'SHIPPED', `Booked courier (${result.data.courier})`, {
         courier: result.data.courier,
         trackingId: result.data.trackingId,
         courierStatus: result.data.status,
       });
-      transitionTransaction(id, 'SHIPPED', `Booked courier (${result.data.courier})`);
     } catch {
       addToast('Failed to book courier', 'error');
     }
@@ -216,32 +219,33 @@ export default function TransactionDetail() {
     const idx = COURIER_STATUSES.indexOf(txn.courierStatus || 'Booked');
     if (idx < COURIER_STATUSES.length - 1) {
       const next = COURIER_STATUSES[idx + 1];
-      updateTransaction(id, { courierStatus: next });
       if (next === 'Delivered') {
-        transitionTransaction(id, 'DELIVERED', 'Package delivered by courier');
-        updateTransaction(id, {
+        transitionTransaction(id, 'DELIVERED', 'Package delivered by courier', {
+          courierStatus: next,
           countdownEnd: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
         });
+      } else {
+        updateTransaction(id, { courierStatus: next });
       }
     }
   };
 
-  // Confirm Release Execution
+  // Confirm Release Execution (atomic transition + buyerApproved)
   const handleExecuteRelease = () => {
     setShowReleaseConfirm(false);
-    updateTransaction(id, { buyerApproved: true });
-    transitionTransaction(id, 'RELEASED', 'Buyer confirmed item satisfaction — funds released');
+    transitionTransaction(id, 'RELEASED', 'Buyer confirmed item satisfaction — funds released', {
+      buyerApproved: true,
+    });
     addToast('Funds released to seller! Deal completed.', 'success');
   };
 
-  // Dispute filing
+  // Dispute filing (atomic transition + dispute metadata)
   const handleFileDispute = () => {
     if (!disputeForm.reason) {
       addToast('Please select a dispute reason', 'warning');
       return;
     }
-    transitionTransaction(id, 'DISPUTED', `Dispute: ${disputeForm.reason}`);
-    updateTransaction(id, {
+    transitionTransaction(id, 'DISPUTED', `Dispute: ${disputeForm.reason}`, {
       disputeReason: disputeForm.reason,
       disputeDescription: disputeForm.description,
       disputeEvidence: disputeForm.evidence?.name || null,
@@ -338,7 +342,7 @@ export default function TransactionDetail() {
               variant="primary"
               size="md"
               className="w-full text-xs font-bold"
-              onClick={() => navigate(`/reverify/${id}`)}
+              onClick={() => navigate(`/reverify/${id}?role=${effectiveRole}`)}
             >
               <UserCheck className="w-4 h-4" />
               Scan Face & Re-Verify Now

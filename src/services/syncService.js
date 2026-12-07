@@ -79,15 +79,10 @@ export async function pushToCloudStore(transaction) {
 
   saveBinMapping(transaction.id, topic);
 
-  // Push to ntfy.sh
+  // Push to ntfy.sh using a simple CORS POST (no custom headers to avoid OPTIONS preflight issues on mobile)
   try {
     await fetch(`${NTFY_BASE}/${topic}`, {
       method: 'POST',
-      headers: {
-        'Title': 'BantayBayad Deal Update',
-        'Priority': 'default',
-        'Tags': 'shield,moneybag',
-      },
       body: JSON.stringify(transaction),
     });
   } catch (e) {
@@ -111,18 +106,26 @@ export async function fetchFromCloudStore(txnId) {
     if (res.ok) {
       const text = await res.text();
       const lines = text.trim().split('\n').filter(Boolean);
-      // Grab latest message
-      for (let i = lines.length - 1; i >= 0; i--) {
+      let newestTxn = null;
+      let newestTime = -1;
+
+      // Scan all messages and pick the one with the newest updatedAt timestamp
+      for (let i = 0; i < lines.length; i++) {
         try {
           const item = JSON.parse(lines[i]);
           if (item.event === 'message' && item.message) {
             const parsedTxn = JSON.parse(item.message);
             if (parsedTxn && parsedTxn.id) {
-              return parsedTxn;
+              const t = new Date(parsedTxn.updatedAt || parsedTxn.createdAt || 0).getTime();
+              if (t >= newestTime) {
+                newestTime = t;
+                newestTxn = parsedTxn;
+              }
             }
           }
         } catch (err) {}
       }
+      return newestTxn;
     }
   } catch (e) {
     // quiet

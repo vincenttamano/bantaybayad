@@ -1,11 +1,14 @@
 import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import PaymentModal from '../components/PaymentModal';
 import useStore from '../store/useStore';
 import { Button } from '../components/UI';
 
 export default function DepositFunds() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
+  const role = searchParams.get('role');
+  const roleQuery = role ? `?role=${role}` : '';
   const navigate = useNavigate();
   const { transactions } = useStore();
   const txn = transactions.find((t) => t.id === id);
@@ -24,9 +27,8 @@ export default function DepositFunds() {
   return (
     <PaymentModal
       isOpen={true}
-      onClose={() => navigate(`/transaction/${id}`)}
+      onClose={() => navigate(`/transaction/${id}${roleQuery}`)}
       txn={txn}
-      onPaymentSuccess={() => navigate(`/transaction/${id}`)}
     />
   );
 }
