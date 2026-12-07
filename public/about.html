@@ -4,40 +4,110 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BantayBayad — Protektado ang Pera, Sigurado ang Benta</title>
-  <meta name="description" content="BantayBayad is an AFASA (RA 12010) compliant escrow and biometric eKYC protection platform for Filipino online buyers and sellers." />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="description" content="BantayBayad is a friendly guardian for safer online trades, designed for AFASA (RA 12010) reporting." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230636B8'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial,sans-serif' font-size='46' font-weight='800' fill='white'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ==========================================================================
+       BANTAYBAYAD DESIGN SYSTEM (8px Spacing Scale & Theme Variables)
+       Tweak brand colors below to update the entire site.
+       ========================================================================== */
     :root {
-      --primary: #0033B8;
-      --primary-dark: #002080;
-      --primary-light: #0A7BFF;
-      --green: #10B981;
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --text: #0F172A;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
+      --blue-950: #061046;
+      --blue-900: #081A4D;
+      --blue-800: #0A2A8F;
+      --blue-700: #0636B8;
+      --blue-500: #0A7CFF;
+      --blue-300: #6FB6FF;
+      --blue-100: #B9DFFF;
+      --blue-50: #EAF4FF;
+      --white: #FFF;
+      --ink: #0B1437;
+      --slate: #5B6B8C;
+      --ok: #2DB52D;
+      --danger: #F23B3B;
+      --gold: #F5B72E;
+
+      --bb-blue: var(--blue-700);
+      --bb-blue-dark: var(--blue-800);
+      --bb-navy: var(--blue-950);
+      --bb-navy-2: var(--blue-900);
+      --bb-electric: var(--blue-500);
+      --bb-cyan: var(--blue-300);
+      --bb-green: var(--blue-500);
+      --bb-green-soft: rgba(10, 124, 255, 0.12);
+      --bb-amber: var(--gold);
+      --bb-red: var(--danger);
+
+      --bg-light: var(--blue-50);
+      --bg-white: #FFFFFF;
+      --text-main: var(--ink);
+      --text-muted: var(--slate);
+      --text-subtle: #5B6B8C;
+      --border-light: #D8E8F8;
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 40px rgba(6, 54, 184, 0.15);
+      --shadow-lg: 0 28px 70px rgba(6, 16, 70, 0.22);
+
+      --container: 1184px;
+      --font-display: 'Fredoka', system-ui, sans-serif;
+      --font-body: 'Montserrat', system-ui, sans-serif;
     }
 
-    * {
+    .hero-mascot .logo-fallback { display: none; }
+
+    .footer-tagline {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.67rem;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+
+    .footer-contact {
+      display: block;
+      margin-top: 4px;
+      color: var(--blue-300);
+    }
+
+    .footer-contact:hover { color: #fff; }
+
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    .market-lead { grid-column: span 2; }
+
+
     html {
       scroll-behavior: smooth;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: var(--bg-light);
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      overflow-x: hidden;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
     }
 
     a {
@@ -45,62 +115,110 @@
       text-decoration: none;
     }
 
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bb-cyan);
+      outline-offset: 3px;
+    }
+
     .container {
-      max-width: 1120px;
+      width: 100%;
+      max-width: var(--container);
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navbar */
-    header {
-      position: sticky;
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       NAVBAR (Sticky, shrinks & blurs on scroll)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 0;
+      transition: padding 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      padding: 10px 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(226, 232, 240, 0.85);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 16px;
+      gap: 24px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      display: grid;
+      width: 44px;
+      height: 50px;
+      flex: 0 0 44px;
+      place-items: center;
+    }
+
+    .brand-logo-wrap .brand-mark {
+      width: 42px;
+      height: 50px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--primary);
+      font-size: 1.15rem;
+      color: var(--bb-navy);
+      line-height: 1.1;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.1rem;
-      box-shadow: 0 6px 16px rgba(0, 51, 184, 0.25);
-    }
-
-    .brand-sub {
+    .brand-tag {
       display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      color: var(--text-subtle);
     }
 
-    nav {
+    .nav-links {
       display: flex;
       align-items: center;
       gap: 28px;
@@ -109,11 +227,56 @@
       color: var(--text-muted);
     }
 
-    nav a:hover {
-      color: var(--primary);
+    .nav-links a {
+      transition: color 0.15s ease;
     }
 
+    .nav-links a:hover {
+      color: var(--bb-blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      color: var(--bb-navy);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 16px;
+      right: 16px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      z-index: 99;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    /* Buttons with shine sweep & arrow nudge */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -122,9 +285,9 @@
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.92rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-      cursor: pointer;
-      border: none;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
     }
 
     .btn:active {
@@ -132,472 +295,2010 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, var(--bb-blue), var(--bb-electric));
       color: #fff;
-      box-shadow: 0 10px 24px rgba(0, 51, 184, 0.24);
+      box-shadow: 0 10px 26px rgba(11, 59, 196, 0.28);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
     }
 
     .btn-primary:hover {
-      box-shadow: 0 14px 28px rgba(0, 51, 184, 0.34);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(11, 59, 196, 0.36);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
     }
 
     .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--bb-navy);
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-sm);
     }
 
     .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--bb-blue);
+      color: var(--bb-blue);
+      transform: translateY(-2px);
     }
 
-    /* Hero */
+    .btn-white {
+      background: #fff;
+      color: var(--bb-blue);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
     .hero {
-      padding: 72px 0 64px;
-      background: radial-gradient(circle at top right, rgba(10, 123, 255, 0.12), transparent 55%),
-                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 50%);
+      position: relative;
+      padding: 128px 0 88px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(10, 123, 255, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(111, 182, 255, 0.18), transparent 42%),
+        linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.45;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: 420px;
+      height: 420px;
+      background: rgba(37, 99, 235, 0.22);
+      top: -80px;
+      right: -60px;
+    }
+
+    .blob-2 {
+      width: 340px;
+      height: 340px;
+      background: rgba(10, 124, 255, 0.14);
+      bottom: 40px;
+      left: -80px;
     }
 
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 56px;
       align-items: center;
     }
 
-    .badge {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 51, 184, 0.08);
-      color: var(--primary);
-      border: 1px solid rgba(0, 51, 184, 0.18);
       padding: 6px 14px;
       border-radius: 999px;
+      background: rgba(11, 59, 196, 0.08);
+      border: 1px solid rgba(11, 59, 196, 0.18);
+      color: var(--bb-blue);
       font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .dot {
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--blue-500);
+      box-shadow: 0 0 0 0 rgba(10, 124, 255, 0.55);
+      animation: pulseRing 2s infinite;
     }
 
-    h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(10, 124, 255, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(10, 124, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(10, 124, 255, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.5rem);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
+      line-height: 1.08;
+      color: var(--bb-navy);
+      margin-bottom: 20px;
     }
 
-    .highlight {
-      color: var(--primary);
+    .gradient-underline {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 5s ease infinite;
     }
 
-    .hero p {
-      font-size: 1.05rem;
+    .gradient-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: drawUnderline 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes drawUnderline {
+      to { transform: scaleX(1); }
+    }
+
+    .hero-copy {
+      font-size: 1.06rem;
       color: var(--text-muted);
       max-width: 540px;
       margin-bottom: 28px;
     }
 
-    .hero-actions {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
     }
 
-    .trust-row span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.08);
-    }
-
-    .hero-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .status-pill {
-      background: #DCFCE7;
-      color: #166534;
-      font-size: 0.72rem;
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
+      color: var(--bb-navy);
     }
 
-    .step-preview {
+    .stat-item span {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    /* Hero Staggered Entrance */
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-anim-1 { animation-delay: 0.05s; }
+    .hero-anim-2 { animation-delay: 0.16s; }
+    .hero-anim-3 { animation-delay: 0.28s; }
+    .hero-anim-4 { animation-delay: 0.40s; }
+    .hero-anim-5 { animation-delay: 0.52s; }
+
+    @keyframes heroFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Phone Stage */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .phone-mockup {
+      width: 300px;
+      background: #0F172A;
+      border-radius: 42px;
+      padding: 11px;
+      box-shadow: 0 32px 72px rgba(6, 18, 50, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+      position: relative;
+      animation: floatPhone 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .phone-screen {
+      background: #F8FAFC;
+      border-radius: 32px;
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 22px;
+      background: #0F172A;
+      border-radius: 999px;
+      margin: 10px auto 6px;
+    }
+
+    .phone-app-header {
+      padding: 8px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #E2E8F0;
+      background: #fff;
+    }
+
+    .phone-app-body {
+      padding: 14px;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+    /* Live Loop Card inside Hero Phone */
+    .vault-banner {
+      background: linear-gradient(135deg, var(--bb-navy), var(--bb-blue));
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
     }
 
-    .step-num {
+    .vault-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .vault-pill {
+      background: rgba(10, 124, 255, 0.2);
+      border: 1px solid rgba(111, 182, 255, 0.55);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      animation: badgePulse 2.2s infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.04); }
+    }
+
+    .loop-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loop-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .loop-step.active {
+      border-color: var(--bb-blue);
+      background: rgba(11, 59, 196, 0.05);
+      transform: translateX(4px);
+      box-shadow: 0 6px 18px rgba(11, 59, 196, 0.12);
+    }
+
+    .loop-step.done {
+      border-color: var(--blue-100);
+      background: var(--blue-50);
+    }
+
+    .loop-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #E2E8F0;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .loop-step.active .loop-dot {
+      background: var(--bb-blue);
+      color: #fff;
+    }
+
+    .loop-step.done .loop-dot {
+      background: var(--blue-700);
+      color: #fff;
+    }
+
+    .loop-progress-track {
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .loop-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+      transition: width 0.45s ease;
+    }
+
+    /* Floating Glass Chips around Hero Phone */
+    .float-chip {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--bb-navy);
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    .float-chip-1 {
+      top: 46px;
+      left: -24px;
+      animation: floatChipA 4.6s ease-in-out infinite;
+    }
+
+    .float-chip-2 {
+      top: 220px;
+      right: -28px;
+      animation: floatChipB 5.2s ease-in-out infinite;
+    }
+
+    .float-chip-3 {
+      bottom: 52px;
+      left: -18px;
+      animation: floatChipA 4.9s ease-in-out 0.6s infinite;
+    }
+
+    .chip-icon {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
       flex-shrink: 0;
     }
 
-    .step-item h4 {
-      font-size: 0.88rem;
+    @keyframes floatChipA {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatChipB {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(9px); }
+    }
+
+    /* ==========================================================================
+       TRUST MARQUEE BAR
+       ========================================================================== */
+    .trust-bar {
+      background: #fff;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+
+    .trust-label {
+      text-align: center;
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      margin-bottom: 14px;
     }
 
-    .step-item p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin: 0;
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
     }
 
-    /* Sections */
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .partner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--bb-navy);
+    }
+
+    .partner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-500);
+    }
+
+    .partner-logo {
+      display: block;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .partner-chip-name {
+      white-space: nowrap;
+    }
+
+    .trust-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       SECTION SHELLS & SCROLL REVEAL
+       ========================================================================== */
     section {
-      padding: 72px 0;
+      padding: 88px 0;
+    }
+
+    .section-dark {
+      background: linear-gradient(180deg, var(--bb-navy) 0%, var(--bb-navy-2) 100%);
+      color: #fff;
+    }
+
+    .section-white {
+      background: #fff;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .section-head {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 44px;
+      max-width: 680px;
+      margin: 0 auto 48px;
     }
 
-    .section-tag {
+    .section-kicker {
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* Problem / Solution Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-    }
-
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(0, 51, 184, 0.08);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 16px;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* How it works */
-    .bg-white {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .flow-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .flow-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--primary);
-      background: rgba(0, 51, 184, 0.1);
-      padding: 3px 10px;
+      letter-spacing: 0.09em;
+      color: var(--bb-blue);
+      background: rgba(11, 59, 196, 0.08);
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .flow-card h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+    .section-dark .section-kicker {
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.16);
     }
 
-    .flow-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .price-card.pro {
-      background: linear-gradient(155deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      border: none;
-      box-shadow: 0 20px 44px rgba(0, 51, 184, 0.25);
-    }
-
-    .price-amount {
-      font-size: 2.5rem;
-      font-weight: 800;
-      margin: 10px 0 4px;
-    }
-
-    .price-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .price-card.pro .price-sub {
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    .price-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    .price-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* CTA Banner */
-    .cta-box {
-      background: linear-gradient(135deg, #0F172A, #002080);
-      color: #fff;
-      border-radius: 28px;
-      padding: 48px 32px;
-      text-align: center;
-    }
-
-    .cta-box h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
       font-weight: 800;
       margin-bottom: 12px;
     }
 
-    .cta-box p {
-      color: rgba(255, 255, 255, 0.78);
-      max-width: 560px;
-      margin: 0 auto 26px;
-    }
-
-    /* Footer */
-    footer {
-      padding: 32px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.82rem;
+    .section-head p {
       color: var(--text-muted);
+      font-size: 1rem;
     }
 
-    @media (max-width: 900px) {
+    .section-dark .section-head p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       BEFORE VS AFTER COMPARISON
+       ========================================================================== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .compare-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .compare-card.bad {
+      background: #F1F5F9;
+      border-color: #D8E1ED;
+    }
+
+    .compare-card.good {
+      background: linear-gradient(155deg, #fff, var(--blue-50));
+      border-color: var(--blue-300);
+      box-shadow: var(--shadow-md);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+      font-size: 0.94rem;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       SEE THE APP (Tabbed 4-Step Showcase + Browser Laptop Preview)
+       ========================================================================== */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .showcase-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .showcase-tab {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      transition: all 0.22s ease;
+    }
+
+    .showcase-tab:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateX(4px);
+    }
+
+    .showcase-tab.active {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(96, 165, 250, 0.6);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .showcase-tab h3 {
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .showcase-tab p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .showcase-stage {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .showcase-screen {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .showcase-screen.swapping {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Tilted AFASA PDF Document Mockup */
+    .pdf-showcase {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .pdf-paper {
+      background: #fff;
+      color: #0F172A;
+      border-radius: 14px;
+      padding: 20px;
+      transform: rotate(-2deg);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+      font-size: 0.72rem;
+    }
+
+    .pdf-paper:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .pdf-bar {
+      background: #002d72;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border: 1px solid #CBD5E1;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Browser / Laptop Frame for Dual Screen View */
+    .browser-frame {
+      margin-top: 48px;
+      background: #0F172A;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .browser-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #1E293B;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .win-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .browser-url {
+      margin-left: 12px;
+      flex: 1;
+      background: #0F172A;
+      color: #94A3B8;
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .browser-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      background: linear-gradient(135deg, #0B1224, #0F172A);
+    }
+
+    .mini-device {
+      background: #fff;
+      color: #0F172A;
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid rgba(59, 130, 246, 0.35);
+    }
+
+    /* ==========================================================================
+       HOW IT WORKS TIMELINE (Scroll-Drawing Line)
+       ========================================================================== */
+    .timeline-wrap {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-left: 44px;
+    }
+
+    .timeline-track {
+      position: absolute;
+      left: 17px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      background: #E2E8F0;
+      border-radius: 999px;
+    }
+
+    .timeline-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--blue-500), var(--blue-700));
+      border-radius: 999px;
+      transition: height 0.18s ease-out;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .timeline-icon {
+      position: absolute;
+      left: -44px;
+      top: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bb-blue);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(11, 59, 196, 0.28);
+      transform: scale(0.75);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+    }
+
+    .timeline-item.visible .timeline-icon {
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE ESCROW SIMULATOR WIDGET
+       ========================================================================== */
+    .sim-box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sim-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .sim-pill {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .sim-pill.active {
+      background: var(--bb-blue);
+      color: #fff;
+      border-color: var(--bb-blue);
+      box-shadow: 0 6px 16px rgba(11, 59, 196, 0.25);
+    }
+
+    .sim-pill.done {
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border-color: var(--blue-100);
+    }
+
+    .sim-stage {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       WHO IT'S FOR CARDS
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .audience-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .audience-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .audience-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(11, 59, 196, 0.08);
+      color: var(--bb-blue);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       PRICING + INTERACTIVE FEE CALCULATOR
+       ========================================================================== */
+    .calc-card {
+      max-width: 860px;
+      margin: 0 auto 36px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .calc-amount {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--bb-blue);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--bb-blue);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .calc-pill {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .price-card:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card.pro {
+      background: linear-gradient(155deg, var(--bb-blue), var(--bb-navy));
+      color: #fff;
+      border: none;
+      box-shadow: 0 24px 52px rgba(11, 59, 196, 0.28);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #fff;
+      color: var(--blue-700);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 12px 0 4px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 22px 0 28px;
+      font-size: 0.92rem;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       FAQ ACCORDION
+       ========================================================================== */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bb-navy);
+    }
+
+    .faq-plus {
+      font-size: 1.25rem;
+      color: var(--bb-blue);
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 220px;
+      padding-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       FINAL CTA & FOOTER
+       ========================================================================== */
+    .final-cta {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 64px 32px;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(120deg, #061232, #0B3BC4, #0A7BFF, #061232);
+      background-size: 250% 250%;
+      animation: gradientShift 9s ease infinite;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    footer {
+      background: var(--bb-navy);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 48px 0 32px;
+      font-size: 0.86rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (360px, 768px, 1280px+)
+       ========================================================================== */
+    @media (max-width: 960px) {
       .hero-grid,
+      .compare-grid,
+      .showcase-grid,
+      .pdf-showcase,
+      .browser-body,
       .grid-3,
-      .grid-4,
-      .pricing-grid {
+      .pricing-grid,
+      .calc-results {
         grid-template-columns: 1fr;
       }
 
-      nav {
+      .nav-links,
+      .nav-actions .btn-outline {
         display: none;
       }
 
-      .hero {
-        padding: 44px 0;
+      .menu-toggle {
+        display: inline-flex;
       }
+
+      .float-chip {
+        display: none;
+      }
+
+      .sim-stepper {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 104px 0 56px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-mockup {
+        width: 276px;
+      }
+
+      .sim-stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-anim, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* BantayBayad brand system */
+    html {
+      font-size: 15px;
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      hyphens: none;
+      line-height: 1.12;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.12;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.7vw, 2.05rem);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+    }
+
+    :focus-visible {
+      outline-color: var(--blue-500);
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(10, 124, 255, 0.1), transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(111, 182, 255, 0.18), transparent 42%),
+        linear-gradient(180deg, #fff 0%, var(--blue-50) 100%);
+    }
+
+    .blob-2 {
+      background: rgba(10, 124, 255, 0.14);
+    }
+
+    .gradient-underline {
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-underline::after {
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+    }
+
+    .hero-mascot {
+      width: 104px;
+      height: 128px;
+      margin: -4px 0 8px;
+      opacity: 1;
+      animation: mascotFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-mascot img,
+    .hero-mascot .logo-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback,
+    .svg-sprite {
+      display: none;
+    }
+
+    .hero-stage {
+      min-height: 650px;
+    }
+
+    .phone-mockup {
+      z-index: 2;
+      background: var(--blue-950);
+    }
+
+    .phone-app-header {
+      min-width: 0;
+      gap: 8px;
+    }
+
+    .phone-app-header strong {
+      min-width: 0;
+      flex: 1 1 auto;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .float-chip {
+      max-width: 158px;
+      white-space: normal;
+      z-index: 3;
+      animation-duration: 6s;
+    }
+
+    .float-chip-1 {
+      top: 28px;
+      left: 0;
+    }
+
+    .float-chip-2 {
+      top: 46%;
+      right: 0;
+    }
+
+    .float-chip-3 {
+      bottom: 26px;
+      left: 0;
+    }
+
+    .chip-icon {
+      background: var(--blue-50) !important;
+      color: var(--blue-700) !important;
+    }
+
+    .vault-pill {
+      background: rgba(10, 124, 255, 0.2);
+      border-color: rgba(111, 182, 255, 0.55);
+      color: #fff;
+    }
+
+    .loop-step.done {
+      border-color: var(--blue-100);
+      background: var(--blue-50);
+    }
+
+    .loop-step.done .loop-dot {
+      background: var(--blue-700);
+      color: #fff;
+    }
+
+    .loop-progress-fill {
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+    }
+
+    .hero-stats {
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .stat-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-item strong {
+      font-size: clamp(1.45rem, 2.25vw, 1.85rem);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .stat-item strong span {
+      font: inherit;
+      color: inherit;
+    }
+
+    .stat-item span {
+      font-size: 0.74rem;
+      line-height: 1.35;
+    }
+
+    .section-dark {
+      background: linear-gradient(160deg, var(--blue-950), var(--blue-900));
+    }
+
+    .compare-card.bad {
+      background: #F1F5F9;
+      border-color: #D8E1ED;
+    }
+
+    .compare-card.good {
+      background: linear-gradient(155deg, #fff, var(--blue-50));
+      border: 2px solid var(--blue-300);
+      box-shadow: var(--shadow-md);
+    }
+
+    .compare-check,
+    .compare-x {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      margin-top: 2px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .compare-check { color: var(--ok); }
+    .compare-x { color: var(--danger); }
+
+    .timeline-item {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.16);
+      background: var(--blue-900);
+      box-shadow: 0 12px 28px rgba(6, 16, 70, 0.12);
+    }
+
+    .timeline-item.timeline-step-2 { background: #0A2A8F; }
+    .timeline-item.timeline-step-3 { background: #0636B8; }
+    .timeline-item.timeline-step-4 { background: #0A7CFF; }
+    .timeline-item p { color: rgba(255, 255, 255, 0.88) !important; }
+
+    .timeline-icon {
+      color: var(--blue-700);
+      background: #fff;
+    }
+
+    .status-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-800);
+      background: var(--blue-50);
+    }
+
+    .status-label.ok {
+      color: #176B17;
+      background: #E8F7E8;
+    }
+
+    .status-label.danger {
+      color: #A51E1E;
+      background: #FDECEC;
+    }
+
+    .outcome-split {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 0.72rem;
+    }
+
+    .guardian-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .guardian-seal.light { color: var(--blue-900); }
+
+    .guardian-seal img,
+    .guardian-seal .logo-fallback {
+      width: 28px;
+      height: 34px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .sim-stage {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .sim-stage.is-changing {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .sim-pill.done {
+      background: var(--blue-50);
+      border-color: var(--blue-100);
+      color: var(--blue-800);
+    }
+
+    .popular-ribbon {
+      background: #fff;
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+    }
+
+    .price-features .feature-check {
+      color: var(--blue-700) !important;
+    }
+
+    .blue-band {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue-800), var(--blue-950));
+      isolation: isolate;
+    }
+
+    .city-skyline {
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      height: 130px;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blue-band > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .problem-stats,
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .problem-stat {
+      min-height: 150px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .problem-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .problem-stat p,
+    .blue-band .section-head p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .source-note {
+      margin-top: 18px;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .story-card {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      padding: 24px 28px;
+      border-left: 5px solid var(--blue-500);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: var(--blue-50);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .story-card p {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+      line-height: 1.2;
+    }
+
+    .story-card small {
+      display: block;
+      margin-top: 10px;
+      color: var(--slate);
+    }
+
+    .competitor-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .competitor-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .competitor-table th,
+    .competitor-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    .competitor-table thead th {
+      color: #fff;
+      background: var(--blue-900);
+      font-size: 0.84rem;
+    }
+
+    .competitor-table th:first-child { width: 24%; }
+    .competitor-table tbody th { color: var(--ink); }
+    .competitor-table td { color: var(--slate); font-size: 0.84rem; }
+    .competitor-table tr:last-child th,
+    .competitor-table tr:last-child td { border-bottom: 0; }
+    .competitor-table .bb-column { background: var(--blue-50); }
+
+    .market-value {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      color: var(--blue-700);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .sdg-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .sdg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--blue-100);
+      border-radius: 14px;
+      color: var(--blue-900);
+      background: var(--blue-50);
+      font-weight: 700;
+    }
+
+    .sdg-badge strong {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--blue-700);
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+    }
+
+    .roadmap-item {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--blue-100);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .roadmap-item h3 { margin: 12px 0 6px; }
+    .roadmap-item p { color: var(--slate); font-size: 0.88rem; }
+
+    .team-card {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
+      gap: 28px;
+      align-items: center;
+      padding: 24px;
+      border: 2px solid var(--blue-300);
+      border-radius: var(--radius-xl);
+      background: #fff;
+      box-shadow: 0 18px 42px rgba(6, 54, 184, 0.12);
+    }
+
+    .team-photo-frame {
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 3px solid var(--blue-500);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, var(--blue-50), #fff);
+    }
+
+    .team-photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      object-fit: cover;
+    }
+
+    .team-photo-fallback {
+      padding: 24px;
+      text-align: center;
+      color: var(--blue-900);
+      font-weight: 700;
+    }
+
+    .team-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .team-names span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--blue-800);
+      background: var(--blue-50);
+      font-weight: 700;
+    }
+
+    .fiv-wordmark .fiv { color: var(--blue-300); }
+    .fiv-wordmark .dev { color: #FF9B5E; }
+
+    @media (max-width: 960px) {
+      .hero-stage { min-height: 620px; }
+      .problem-stats,
+      .impact-grid,
+      .roadmap { grid-template-columns: 1fr; }
+      .team-card { grid-template-columns: 1fr; }
+      .team-photo-frame { min-height: 220px; }
+      .market-lead { grid-column: auto; }
+      .nav-actions > .btn-primary { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-mascot { width: 82px; height: 100px; }
+      .hero-stage { min-height: auto; padding: 8px 0; }
+      .hero-stats { gap: 10px; }
+      .stat-item { grid-template-columns: 72px minmax(0, 1fr); }
+      .stat-item strong { font-size: 1.5rem; }
+      .problem-stat { min-height: 0; }
+      .story-card { padding: 20px; }
+      .sim-box { padding: 18px; }
+      .sim-stage { padding: 18px; }
+      .team-card { padding: 16px; }
+      .team-photo-frame { min-height: 180px; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cap-b-mark" viewBox="0 0 100 120">
+      <text x="50" y="115" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="98" font-weight="800" fill="#0636B8">B</text>
+      <path d="M12 43c2-13 12-18 25-21l13-14 14 14c13 3 22 9 24 21l-9 12H21z" fill="#081A4D" stroke="#061046" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M38 31c7 3 18 3 25 0l8 13-9 15H39l-9-15z" fill="#F5B72E" stroke="#061046" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="50" cy="44" r="7" fill="#081A4D"/>
+      <path d="M47 44h6m-3-3v6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M26 50h48" stroke="#0A7CFF" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="./about.html" class="brand">
-        <div class="brand-icon">B</div>
+      <a href="#top" class="brand">
+        <span class="brand-logo-wrap">
+          <img class="brand-mark" data-brand-image src="./assets/logo-cap-b.png" alt="" />
+          <svg class="logo-fallback brand-mark" aria-hidden="true"><use href="#cap-b-mark"></use></svg>
+        </span>
         <div>
-          BantayBayad
-          <span class="brand-sub">Protektado ang Pera, Sigurado ang Benta</span>
+          <span class="brand-name">BantayBayad</span>
+          <span class="brand-tag">Protektado ang Pera, Sigurado ang Benta</span>
         </div>
       </a>
 
-      <nav>
-        <a href="#problem">Why BantayBayad</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#see-app">See the App</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#simulator">Live Demo</a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <a href="./" class="btn btn-primary">Launch Live App &rarr;</a>
+      <div class="nav-actions">
+        <a href="./" class="btn btn-primary" data-app-link>
+          Try the Prototype <span class="btn-arrow">&rarr;</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">&#9776;</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <a href="#see-app">See the App</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#simulator">Live Demo</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="./" class="btn btn-primary" data-app-link>Try the Prototype &rarr;</a>
+  </div>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
     <section class="hero">
+      <div class="blob blob-1" data-parallax="0.18" aria-hidden="true"></div>
+      <div class="blob blob-2" data-parallax="-0.14" aria-hidden="true"></div>
+
       <div class="container hero-grid">
         <div>
-          <div class="badge">
-            <span class="dot"></span>
-            AFASA (RA 12010) Compliant Escrow &bull; Iloilo / Western Visayas
+          <div class="hero-badge hero-anim hero-anim-1">
+            <span class="status-label ok">Prototype in beta testing</span>
           </div>
-          <h1>
-            Protected money and sure sales for trades <span class="highlight">anywhere online</span>.
+
+          <figure class="hero-mascot hero-anim hero-anim-2">
+            <img data-brand-image src="./assets/logo-cap-b.png" alt="BantayBayad's cap-and-B guardian mascot" />
+            <svg class="logo-fallback" viewBox="0 0 100 120" aria-hidden="true"><use href="#cap-b-mark"></use></svg>
+          </figure>
+
+          <h1 class="hero-anim hero-anim-2">
+            Trade with more peace of mind <span class="gradient-underline">anywhere online</span>.
           </h1>
-          <p>
-            BantayBayad protects Filipino buyers and resellers on Facebook Marketplace, Messenger, and Viber groups—combining biometric eKYC, vaulted escrow, courier tracking, and legal-ready dispute reports.
+
+          <p class="hero-copy hero-anim hero-anim-3">
+            A friendly guardian for online trade. BantayBayad brings identity checks, a payment vault, delivery tracking, and a 1-page dispute evidence report to off&#8209;platform deals.
           </p>
-          <div class="hero-actions">
-            <a href="./" class="btn btn-primary">Try Interactive Prototype</a>
-            <a href="#how-it-works" class="btn btn-outline">See How Escrow Works</a>
+
+          <div class="hero-cta-row hero-anim hero-anim-4">
+            <a href="./" class="btn btn-primary" data-app-link>
+              Try the Prototype <span class="btn-arrow">&rarr;</span>
+            </a>
+            <a href="#simulator" class="btn btn-outline">
+              Explore a Sample Deal
+            </a>
           </div>
-          <div class="trust-row">
-            <span>&#10003; PhilSys / Gov ID eKYC</span>
-            <span>&#10003; GCash, Maya &amp; QR Ph</span>
-            <span>&#10003; 1-Click AFASA PDF Report</span>
+
+          <div class="hero-stats hero-anim hero-anim-5">
+            <div class="stat-item">
+              <strong>&#8369;<span data-counter="0">0</span></strong>
+              <span>Unverified transfers (prototype model)</span>
+            </div>
+            <div class="stat-item">
+              <strong><span data-counter="24">0</span>h</strong>
+              <span>Buyer inspection window</span>
+            </div>
+            <div class="stat-item">
+              <strong><span data-counter="3" data-counter-config="FREE_DEALS">0</span></strong>
+              <span>Free deals/month (sample launch tier)</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-card">
-          <div class="hero-card-header">
+        <!-- Floating Phone + 3 Floating UI Cards -->
+        <div class="hero-stage">
+          <div class="float-chip float-chip-1">
+            <div class="chip-icon">&#10003;</div>
             <div>
-              <strong style="font-size: 0.95rem;">Live Escrow Deal Flow</strong>
-              <div style="font-size: 0.78rem; color: var(--text-muted);">Two-party protected transaction</div>
+              <div><span class="status-label ok">Verified</span></div>
+              <small style="color: var(--text-subtle); font-weight: 500;">PhilSys + Liveness</small>
             </div>
-            <span class="status-pill">Vaulted</span>
           </div>
-          <div class="step-preview">
-            <div class="step-item">
-              <div class="step-num">1</div>
-              <div>
-                <h4>Biometric Identity Lock</h4>
-                <p>Both buyer and seller pass fast Gov ID + facial liveness verification.</p>
-              </div>
+
+          <div class="float-chip float-chip-2">
+            <div class="chip-icon">&#128274;</div>
+            <div>
+              <div>Payment vaulted</div>
+              <small style="color: var(--text-subtle); font-weight: 500;">GCash / Maya / QR Ph</small>
             </div>
-            <div class="step-item">
-              <div class="step-num">2</div>
-              <div>
-                <h4>Vaulted Escrow Payment</h4>
-                <p>Buyer pays via GCash, Maya, or InstaPay. Funds stay safely locked.</p>
-              </div>
+          </div>
+
+          <div class="float-chip float-chip-3">
+            <div class="chip-icon">&#128666;</div>
+            <div>
+              <div>Delivery tracking</div>
+              <small style="color: var(--text-subtle); font-weight: 500;">Sample courier status</small>
             </div>
-            <div class="step-item">
-              <div class="step-num">3</div>
-              <div>
-                <h4>Courier Telemetry &amp; Inspection</h4>
-                <p>Seller ships via Lalamove. Buyer gets a 24-hour inspection window.</p>
+          </div>
+
+          <!-- Replace this mockup with a supplied screenshot, e.g. ./assets/screenshots/hero.png. -->
+          <div class="phone-mockup" aria-label="BantayBayad sample escrow deal flow">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-app-header">
+                <strong style="font-size: 0.82rem; color: var(--bb-blue);">BantayBayad</strong>
+                <span class="status-label ok">Verified</span>
               </div>
-            </div>
-            <div class="step-item">
-              <div class="step-num">4</div>
-              <div>
-                <h4>Instant Release or AFASA Report</h4>
-                <p>Approve to release payout—or generate an official notarized dispute PDF.</p>
+              <div class="phone-app-body">
+                <div class="vault-banner">
+                  <div class="vault-top">
+                    <span class="guardian-seal">
+                      <img data-brand-image src="./assets/logo-cap-b.png" alt="" />
+                      <svg class="logo-fallback" viewBox="0 0 100 120" aria-hidden="true"><use href="#cap-b-mark"></use></svg>
+                      <span>Verified guardian</span>
+                    </span>
+                    <span class="vault-pill">VAULTED</span>
+                  </div>
+                  <div style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800;">&#8369;15,500.00</div>
+                  <div style="font-size: 0.7rem; opacity: 0.8;">Sample deal &bull; funds shown as held</div>
+                </div>
+
+                <div class="loop-progress-track">
+                  <div class="loop-progress-fill" id="loopProgressFill"></div>
+                </div>
+
+                <div class="loop-steps" id="heroLoopSteps">
+                  <div class="loop-step active">
+                    <div class="loop-dot">1</div>
+                    <div>
+                      <strong style="font-size: 0.78rem; display: block;">Identity check</strong>
+                      <span style="font-size: 0.68rem; color: var(--text-subtle);">PhilSys + facial liveness</span>
+                    </div>
+                  </div>
+                  <div class="loop-step">
+                    <div class="loop-dot">2</div>
+                    <div>
+                      <strong style="font-size: 0.78rem; display: block;">Payment vault</strong>
+                      <span style="font-size: 0.68rem; color: var(--text-subtle);">GCash, Maya, or InstaPay</span>
+                    </div>
+                  </div>
+                  <div class="loop-step">
+                    <div class="loop-dot">3</div>
+                    <div>
+                      <strong style="font-size: 0.78rem; display: block;">Delivery &amp; 24h inspection</strong>
+                      <span style="font-size: 0.68rem; color: var(--text-subtle);">Lalamove live waybill</span>
+                    </div>
+                  </div>
+                  <div class="loop-step">
+                    <div class="loop-dot">4</div>
+                    <div>
+                      <strong style="font-size: 0.78rem; display: block;">Approve or file a dispute</strong>
+                      <span style="font-size: 0.68rem; color: var(--text-subtle);">Instant payout or 1-page PDF</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -605,119 +2306,585 @@
       </div>
     </section>
 
-    <!-- Problem & Solution -->
-    <section id="problem">
+    <!-- ======================================================================
+         TRUST MARQUEE BAR
+         ====================================================================== -->
+    <div class="trust-bar" aria-label="Possible partners and services BantayBayad is built to work with">
+      <div class="trust-label">Possible partners / built to work with</div>
+      <div class="marquee-track">
+        <span class="partner-chip"><span class="partner-chip-name">eKYC</span></span>
+        <span class="partner-chip"><span class="partner-chip-name">Xendit</span></span>
+        <span class="partner-chip"><img class="partner-logo" src="./assets/qrph.png" alt="" /><span class="partner-chip-name">QR Ph</span></span>
+        <span class="partner-chip"><img class="partner-logo" src="./assets/lalamove.png" alt="" /><span class="partner-chip-name">Lalamove</span></span>
+        <span class="partner-chip"><img class="partner-logo" src="./assets/gcash.jpg" alt="" /><span class="partner-chip-name">GCash</span></span>
+        <span class="partner-chip"><span class="partner-chip-name">Maya</span></span>
+        <span class="partner-chip"><img class="partner-logo" src="./assets/instapay.png" alt="" /><span class="partner-chip-name">InstaPay</span></span>
+        <span class="partner-chip"><img class="partner-logo" src="./assets/philsys.jpg" alt="" /><span class="partner-chip-name">PhilSys</span></span>
+        <span class="partner-chip" aria-hidden="true"><span class="partner-chip-name">eKYC</span></span>
+        <span class="partner-chip" aria-hidden="true"><span class="partner-chip-name">Xendit</span></span>
+        <span class="partner-chip" aria-hidden="true"><img class="partner-logo" src="./assets/qrph.png" alt="" /><span class="partner-chip-name">QR Ph</span></span>
+        <span class="partner-chip" aria-hidden="true"><img class="partner-logo" src="./assets/lalamove.png" alt="" /><span class="partner-chip-name">Lalamove</span></span>
+        <span class="partner-chip" aria-hidden="true"><img class="partner-logo" src="./assets/gcash.jpg" alt="" /><span class="partner-chip-name">GCash</span></span>
+        <span class="partner-chip" aria-hidden="true"><span class="partner-chip-name">Maya</span></span>
+        <span class="partner-chip" aria-hidden="true"><img class="partner-logo" src="./assets/instapay.png" alt="" /><span class="partner-chip-name">InstaPay</span></span>
+        <span class="partner-chip" aria-hidden="true"><img class="partner-logo" src="./assets/philsys.jpg" alt="" /><span class="partner-chip-name">PhilSys</span></span>
+      </div>
+      <div class="trust-note">Names and logos are shown as examples only; no official partnerships are implied.</div>
+    </div>
+
+    <!-- Reported scam context; figures are attributed in the source note below. -->
+    <section class="blue-band" aria-labelledby="problem-stats-title">
+      <svg class="city-skyline" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 130h75V92h42v38h38V68h48v62h33V99h48v31h34V54h57v76h45V86h48v44h54V72h57v58h44V96h44v34h58V60h50v70h40V89h52v41h53V76h46v54h42V45h58v85h53V94h49v36h53V68h46v62h70" fill="none" stroke="#fff" stroke-width="2"/>
+      </svg>
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">The Problem We Solve</span>
-          <h2>Stop trading with blind trust and chat screenshots</h2>
-          <p>Off-platform trades on social media leave both buyers and legitimate resellers exposed to scams.</p>
+        <div class="section-head reveal">
+          <span class="section-kicker">The problem</span>
+          <h2 id="problem-stats-title">Online scams leave real people carrying the risk.</h2>
+          <p>These figures show why safer ways to trade matter. They are reported estimates, not BantayBayad user data.</p>
         </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-icon">&#128184;</div>
-            <h3>No More "Payment First" Risk</h3>
-            <p>Buyers no longer send direct GCash/bank transfers hoping the seller actually ships. Money stays locked until delivery is confirmed.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">&#128274;</div>
-            <h3>Verified Buyers &amp; Sellers</h3>
-            <p>Both parties complete PhilSys/Government ID eKYC and device-bound biometric liveness before funds move—blocking anonymous burner accounts.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon">&#128196;</div>
-            <h3>Court &amp; Bank-Ready Evidence</h3>
-            <p>If a dispute happens, victims don't rely on messy screenshots. BantayBayad exports a 1-page AFASA RA 12010 compliant dispute form.</p>
-          </div>
+        <div class="problem-stats">
+          <article class="problem-stat reveal">
+            <strong><span data-counter="1">0</span></strong>
+            <p>#1 reported cybercrime: online scams (PNP-ACG)</p>
+          </article>
+          <article class="problem-stat reveal">
+            <strong><span data-counter="11">0</span>%</strong>
+            <p>of scam victims recover their money</p>
+          </article>
+          <article class="problem-stat reveal">
+            <strong><span data-counter="77">0</span>%</strong>
+            <p>of Filipinos face digital fraud each year</p>
+          </article>
         </div>
+        <p class="source-note">Source: Global Anti-Scam Alliance (2025), <cite>State of Scams in the Philippines</cite>. Cybercrime ranking attributed to PNP-ACG.</p>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section id="how-it-works" class="bg-white">
+    <!-- ======================================================================
+         BEFORE VS AFTER COMPARISON
+         ====================================================================== -->
+    <section>
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">4-Step Protection</span>
-          <h2>Simple enough to use inside any chat</h2>
-          <p>Create a shareable deal link in seconds and send it inside Messenger, Viber, or Marketplace chat.</p>
+        <div class="story-card reveal">
+          <p>Jenna paid first. The seller disappeared. All she had was a screenshot.</p>
+          <small>Illustrative scenario, not a customer testimonial.</small>
         </div>
 
-        <div class="grid-4">
-          <div class="flow-card">
-            <span class="flow-badge">STEP 1</span>
-            <h3>Create &amp; Share Link</h3>
-            <p>Enter the item price and counterparty. Send the QR or deal link directly in chat.</p>
+        <div class="section-head reveal">
+          <span class="section-kicker">Before vs After</span>
+          <h2>Bring a little more trust to off&#8209;platform trades.</h2>
+          <p>Make the steps clear for both sides, from payment to delivery and what happens next.</p>
+        </div>
+
+        <div class="compare-grid reveal">
+          <div class="compare-card bad">
+            <span style="font-size: 0.75rem; font-weight: 800; color: var(--slate); text-transform: uppercase;">Without BantayBayad</span>
+            <h3 style="font-size: 1.35rem; margin-top: 6px;">A transfer and a hope</h3>
+            <ul class="compare-list">
+              <li><span class="compare-x" aria-hidden="true">&#10005;</span> A buyer may pay first and wait to see if the item ships.</li>
+              <li><span class="compare-x" aria-hidden="true">&#10005;</span> It can be hard to know who is on the other side of a chat.</li>
+              <li><span class="compare-x" aria-hidden="true">&#10005;</span> Evidence can be scattered across chats, receipts, and screenshots.</li>
+            </ul>
           </div>
-          <div class="flow-card">
-            <span class="flow-badge">STEP 2</span>
-            <h3>Verify &amp; Deposit</h3>
-            <p>Complete a quick biometric check and lock funds into escrow via QR Ph, GCash, or Maya.</p>
+
+          <div class="compare-card good">
+            <span style="font-size: 0.75rem; font-weight: 800; color: var(--blue-700); text-transform: uppercase;">With BantayBayad</span>
+            <h3 style="font-size: 1.35rem; margin-top: 6px;">Clear steps, from pay to delivery</h3>
+            <ul class="compare-list">
+              <li><span class="compare-check" aria-hidden="true">&#10003;</span> Identity checks help both sides know who they are trading with.</li>
+              <li><span class="compare-check" aria-hidden="true">&#10003;</span> The prototype shows payment held while delivery is completed.</li>
+              <li><span class="compare-check" aria-hidden="true">&#10003;</span> A dispute can be organized into a 1-page evidence report.</li>
+            </ul>
           </div>
-          <div class="flow-card">
-            <span class="flow-badge">STEP 3</span>
-            <h3>Ship with Tracking</h3>
-            <p>Seller sees "FUNDED" status and books courier dispatch with live waybill updates.</p>
+        </div>
+
+        <div class="section-head reveal" style="margin-top:72px;">
+          <span class="section-kicker">A different kind of checkout</span>
+          <h2>Made for the deals that happen outside a marketplace.</h2>
+          <p>A high-level comparison of where each option is designed to work. Platform features and eligibility can vary.</p>
+        </div>
+        <div class="competitor-wrap reveal">
+          <table class="competitor-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col" class="bb-column">BantayBayad</th>
+                <th scope="col">Shopee (indirect)</th>
+                <th scope="col">Direct transfer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Off-platform coverage</th>
+                <td class="bb-column"><span class="compare-check" aria-hidden="true">&#10003;</span> Built for chat-based deals</td>
+                <td>Within Shopee checkout</td>
+                <td><span class="compare-x" aria-hidden="true">&#10005;</span> Not included</td>
+              </tr>
+              <tr>
+                <th scope="row">Escrow protection</th>
+                <td class="bb-column"><span class="compare-check" aria-hidden="true">&#10003;</span> Sample flow in prototype</td>
+                <td>Marketplace order flow</td>
+                <td><span class="compare-x" aria-hidden="true">&#10005;</span> Not included</td>
+              </tr>
+              <tr>
+                <th scope="row">Legal evidence report</th>
+                <td class="bb-column"><span class="compare-check" aria-hidden="true">&#10003;</span> 1-page dispute evidence report</td>
+                <td><span class="compare-x" aria-hidden="true">&#10005;</span> Not a Shopee feature</td>
+                <td><span class="compare-x" aria-hidden="true">&#10005;</span> Not included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEE THE APP (DARK NAVY SECTION + TABBED PHONE + LAPTOP + PDF)
+         ====================================================================== -->
+    <section id="see-app" class="section-dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">See the App</span>
+          <h2>A guided flow that keeps both sides in the loop.</h2>
+          <p>Click any step below to preview how BantayBayad guides both buyer and seller from verification to settlement.</p>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="App walkthrough steps">
+            <button class="showcase-tab active" data-step="0" role="tab" aria-selected="true">
+              <h3><span>01</span> Identity check</h3>
+              <p>Preview a PhilSys or government ID check paired with a liveness step.</p>
+            </button>
+            <button class="showcase-tab" data-step="1" role="tab" aria-selected="false">
+              <h3><span>02</span> Payment vault</h3>
+              <p>See how the sample flow shows payment held before the seller ships.</p>
+            </button>
+            <button class="showcase-tab" data-step="2" role="tab" aria-selected="false">
+              <h3><span>03</span> Courier Tracking</h3>
+              <p>Follow a sample delivery update and the 24-hour buyer inspection window.</p>
+            </button>
+            <button class="showcase-tab" data-step="3" role="tab" aria-selected="false">
+              <h3><span>04</span> Approve or report</h3>
+              <p>Preview mutual approval or a 1-page dispute evidence report.</p>
+            </button>
           </div>
-          <div class="flow-card">
-            <span class="flow-badge">STEP 4</span>
-            <h3>Inspect &amp; Settle</h3>
-            <p>Buyer inspects the item within 24 hours and releases payment—or files an escrow dispute.</p>
+
+          <div class="showcase-stage">
+            <div class="phone-mockup" style="animation: none;">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="phone-app-header">
+                  <strong style="font-size: 0.85rem; color: var(--bb-blue);">BantayBayad</strong>
+                  <span id="showcaseBadge" style="font-size: 0.65rem; font-weight: 800; color: var(--bb-blue); background: rgba(11,59,196,0.1); padding: 2px 8px; border-radius: 999px;">STEP 1</span>
+                </div>
+                <!-- SWAP SCREENSHOT HERE: Replace #showcaseScreen innerHTML or img src with your real screenshot files -->
+                <div class="phone-app-body showcase-screen" id="showcaseScreen"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tilted 1-Page AFASA PDF Document Mockup -->
+        <div class="pdf-showcase reveal">
+          <div>
+            <span class="section-kicker">AFASA RA 12010 Evidence</span>
+            <h3 style="font-size: 1.6rem; margin-bottom: 10px;">1-Page Official Dispute Report</h3>
+            <p style="color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 18px;">
+              Instead of disorganized chat screenshots, BantayBayad compiles your PhilSys verification, escrow reference, Lalamove waybill, and Iloilo / Western Visayas compliance block into a clean 1-page A4 PDF.
+            </p>
+            <a href="./" class="btn btn-white" data-app-link>Inspect Report in Prototype <span class="btn-arrow">&rarr;</span></a>
+          </div>
+
+          <!-- Replace this mockup with a supplied screenshot, e.g. ./assets/screenshots/evidence-report.png. -->
+          <div class="pdf-paper" aria-label="Sample 1-page dispute evidence report">
+            <div class="pdf-bar">
+              <span>BantayBayad &bull; Sample</span>
+              <span>DISPUTE EVIDENCE</span>
+            </div>
+            <div class="pdf-grid">
+              <div><strong>Buyer:</strong> Sample buyer</div>
+              <div><strong>Reference:</strong> Sample transaction</div>
+              <div><strong>Delivery:</strong> Sample courier update</div>
+              <div><strong>Purpose:</strong> Designed for AFASA (RA 12010) reporting</div>
+            </div>
+            <div style="border: 1px solid #CBD5E1; padding: 8px; margin-bottom: 8px;">
+              <strong>Dispute summary:</strong> Sample notes &bull; Replace with transaction evidence
+            </div>
+            <div style="display:flex; justify-content:space-between; color:#475569; font-size:0.65rem;">
+              <span>Example only &bull; not a legal determination</span>
+              <span>1-page evidence report</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Browser / Laptop Frame for Dual-Device / Dashboard View -->
+        <div class="browser-frame reveal">
+          <div class="browser-top">
+            <span class="win-dot" style="background:var(--blue-300)"></span>
+            <span class="win-dot" style="background:var(--blue-500)"></span>
+            <span class="win-dot" style="background:var(--blue-700)"></span>
+            <div class="browser-url">https://vincenttamano.github.io/bantaybayad/</div>
+          </div>
+          <!-- SWAP SCREENSHOT HERE: Replace .browser-body with <img src="./screenshots/dashboard-laptop.png" style="width:100%;display:block;" alt="Dual screen simulator" /> -->
+          <div class="browser-body">
+            <div class="mini-device">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <strong style="font-size:0.85rem; color:var(--bb-blue);">Buyer View</strong>
+                <span class="status-label ok">FUNDED</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-muted);">Funds vaulted via GCash. Waiting for seller dispatch and 24-hour delivery inspection.</p>
+            </div>
+            <div class="mini-device" style="border-color: var(--blue-300);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <strong style="font-size:0.85rem; color:var(--bb-blue);">Seller View</strong>
+                <span style="font-size:0.7rem; background:#DBEAFE; color:#1E40AF; padding:2px 8px; border-radius:999px; font-weight:700;">READY TO SHIP</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-muted);">Payment confirmed in escrow vault. Book Lalamove courier with live tracking sync.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing -->
+    <!-- ======================================================================
+         HOW IT WORKS TIMELINE (Scroll-drawing line)
+         ====================================================================== -->
+    <section id="how-it-works" class="section-white">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">How It Works</span>
+          <h2>Four clear steps from chat link to settlement.</h2>
+          <p>Designed for off&#8209;platform trades on Facebook Marketplace, Messenger, or Viber.</p>
+        </div>
+
+        <div class="timeline-wrap" id="timelineWrap">
+          <div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div></div>
+
+          <div class="timeline-item timeline-step-1 reveal">
+            <div class="timeline-icon">1</div>
+            <h3>Identity check</h3>
+            <p>Buyer and seller follow the sample ID and liveness verification steps.</p>
+          </div>
+
+          <div class="timeline-item timeline-step-2 reveal">
+            <div class="timeline-icon">2</div>
+            <h3>Payment enters the vault</h3>
+            <p>The prototype shows the buyer's payment held while the seller prepares the order.</p>
+          </div>
+
+          <div class="timeline-item timeline-step-3 reveal">
+            <div class="timeline-icon">3</div>
+            <h3>Delivery and a 24-hour inspection</h3>
+            <p>Share a delivery update, then give the buyer time to check the item.</p>
+          </div>
+
+          <div class="timeline-item timeline-step-4 reveal">
+            <div class="timeline-icon">4</div>
+            <h3>Choose what happens next</h3>
+            <p>When both sides agree, release the funds. If something is wrong, file a dispute and organize the details into a 1-page evidence report.</p>
+            <div class="outcome-split" aria-label="Possible next steps">
+              <span class="status-label ok">Mutual approval</span>
+              <span aria-hidden="true">|</span>
+              <span class="status-label danger">Dispute filed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE ESCROW DEMO WIDGET
+         ====================================================================== -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Interactive Demo</span>
+          <h2>Tap through a sample escrow trade</h2>
+          <p>See how money and courier status stay synchronized between buyer and seller at every stage.</p>
+        </div>
+
+        <div class="sim-box reveal">
+          <div class="sim-stepper" id="simStepper">
+            <button class="sim-pill active" data-sim="0">1. Buyer Pays</button>
+            <button class="sim-pill" data-sim="1">2. Funds Vaulted</button>
+            <button class="sim-pill" data-sim="2">3. Seller Ships</button>
+            <button class="sim-pill" data-sim="3">4. Buyer Approves</button>
+            <button class="sim-pill" data-sim="4">5. Released</button>
+          </div>
+
+          <div class="sim-stage" aria-live="polite" aria-atomic="true">
+            <div style="flex: 1; min-width: 240px;">
+              <span id="simBadge" style="display:inline-block; font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(11,59,196,0.1); color:var(--bb-blue); margin-bottom:8px;">STEP 1 OF 5</span>
+              <h3 id="simTitle" style="font-size:1.25rem; margin-bottom:6px;">Buyer initiates &#8369;8,500 escrow deposit</h3>
+              <p id="simDesc" style="color:var(--text-muted); font-size:0.92rem;">After PhilSys biometric lock, the buyer selects GCash, Maya, or InstaPay QR Ph to fund the deal.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button class="btn btn-outline" id="simResetBtn" type="button">Reset</button>
+              <button class="btn btn-primary" id="simNextBtn" type="button">
+                Next Step <span class="btn-arrow">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         WHO IT'S FOR
+         ====================================================================== -->
+    <section class="section-white">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Who It's For</span>
+          <h2>Made for people who trade through chats and communities.</h2>
+          <p>Starting in Iloilo / Western Visayas and designed for trades happening outside traditional marketplaces.</p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="audience-card">
+            <div class="audience-icon">&#128722;</div>
+            <h3>Online Buyers</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-top:8px;">Buy phones, gadgets, and second-hand finds with clearer steps from payment to delivery.</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-icon">&#128188;</div>
+            <h3>Facebook Resellers</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-top:8px;">Give customers a more structured way to confirm a deal and follow its progress.</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-icon">&#127978;</div>
+            <h3>Growing MSMEs</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-top:8px;">Keep buyer, seller, payment, and delivery details together in one sample flow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market size and intended social impact -->
+    <section class="section-white">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Market &amp; impact</span>
+          <h2>More confidence for the people who keep local commerce moving.</h2>
+          <p>Designed to support safer, more inclusive ways to participate in online trade.</p>
+        </div>
+        <div class="impact-grid">
+          <div class="audience-card market-lead reveal">
+            <div class="market-value">&#8369;1.38T</div>
+            <h3>NMSME buy-and-sell market</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">A market opportunity stated in the BantayBayad pitch brief.</p>
+          </div>
+          <div class="audience-card reveal">
+            <h3>Impact we want to support</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Accessible digital commerce and clear, accountable processes for resolving disputes.</p>
+            <div class="sdg-list">
+              <span class="sdg-badge"><strong>10</strong> Reduced Inequalities</span>
+              <span class="sdg-badge"><strong>16</strong> Peace, Justice &amp; Strong Institutions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product roadmap -->
+    <section class="blue-band" aria-labelledby="roadmap-title">
+      <svg class="city-skyline" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 130h75V92h42v38h38V68h48v62h33V99h48v31h34V54h57v76h45V86h48v44h54V72h57v58h44V96h44v34h58V60h50v70h40V89h52v41h53V76h46v54h42V45h58v85h53V94h49v36h53V68h46v62h70" fill="none" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Roadmap</span>
+          <h2 id="roadmap-title">Building carefully, one milestone at a time.</h2>
+          <p>Current status, with the prototype still in beta testing.</p>
+        </div>
+        <div class="roadmap">
+          <article class="roadmap-item reveal">
+            <span class="status-label ok">Done · Sept 7, 2026</span>
+            <h3>Business model</h3>
+            <p>Initial business model completed.</p>
+          </article>
+          <article class="roadmap-item reveal">
+            <span class="status-label">In progress</span>
+            <h3>Prototype &amp; beta testing</h3>
+            <p>Testing the experience and learning what needs to improve.</p>
+          </article>
+          <article class="roadmap-item reveal">
+            <span class="status-label">Next</span>
+            <h3>MVP deployment &amp; public launch</h3>
+            <p>Next milestone, pending testing and readiness.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section-white">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">The team</span>
+          <h2>Built by FIV Developers.</h2>
+          <p>A small team working on a friendlier way to trade online.</p>
+        </div>
+        <article class="team-card reveal">
+          <div class="team-photo-frame">
+            <!-- Add the team photo at ./assets/team.jpg to replace this placeholder. -->
+            <img data-team-photo src="./assets/team.jpg" alt="FIV Developers team" hidden />
+            <div class="team-photo-fallback" data-team-photo-fallback>
+              Team photo coming soon<br />
+              <small>Drop the image at <code>./assets/team.jpg</code></small>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:1.55rem;">FIV Developers</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">BantayBayad is a prototype by the FIV Developers team.</p>
+            <div class="team-names">
+              <span>Vincent</span>
+              <span>Fritz</span>
+              <span>Ivar</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRICING + FEE CALCULATOR SLIDER
+         ====================================================================== -->
     <section id="pricing">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Transparent Pricing</span>
-          <h2>Fair escrow fees that scale down on bigger deals</h2>
-          <p>Start with your first 3 deals free every month—no hidden charges.</p>
+        <div class="section-head reveal">
+          <span class="section-kicker">Transparent Pricing</span>
+          <h2>Simple pricing for the prototype.</h2>
+          <p><span data-config="FREE_DEALS">3</span> deals/month are free on Freemium. Deals at or above <span data-config="THRESHOLD">&#8369;15,000</span> use the large-deal rate.</p>
         </div>
 
-        <div class="pricing-grid">
+        <!-- Fee Calculator -->
+        <div class="calc-card reveal">
+          <div class="calc-header">
+            <div>
+              <strong style="font-size:1rem; display:block;">Interactive Fee Calculator</strong>
+              <span style="font-size:0.84rem; color:var(--text-muted);">Example fees after the monthly free deals</span>
+            </div>
+            <div class="calc-amount" id="calcAmountLabel">&#8369;15,000</div>
+          </div>
+
+          <input type="range" id="feeSlider" min="500" max="50000" step="500" value="15000" aria-label="Deal amount in Philippine Pesos" />
+
+          <div class="calc-results">
+            <div class="calc-pill">
+              <span style="font-size:0.78rem; color:var(--text-subtle); display:block;">Freemium Fee <strong id="calcFreeRate"></strong></span>
+              <strong id="calcFreeFee" style="font-family:var(--font-display); font-size:1.3rem; color:var(--bb-navy);">&#8369;75.00</strong>
+            </div>
+            <div class="calc-pill" style="background: rgba(11,59,196,0.06); border-color: rgba(11,59,196,0.2);">
+              <span style="font-size:0.78rem; color:var(--bb-blue); display:block;">Pro Fee <strong id="calcProRate"></strong></span>
+              <strong id="calcProFee" style="font-family:var(--font-display); font-size:1.3rem; color:var(--bb-blue);">&#8369;75.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Cards (Clean, non-wrapping layout) -->
+        <div class="pricing-grid reveal">
           <div class="price-card">
             <div>
-              <strong style="font-size: 1.1rem;">Freemium</strong>
-              <div class="price-amount">&#8369;0</div>
-              <div class="price-sub">per month &bull; Ideal for casual buyers &amp; sellers</div>
-              <ul class="price-list">
-                <li>&#10003; Up to &#8369;10,000/day limit</li>
-                <li>&#10003; <strong>1.5% fee</strong> per deal (drops to <strong>0.5%</strong> on &#8369;15k+ deals)</li>
-                <li>&#10003; First 3 deals/month free</li>
-                <li>&#10003; Full PhilSys eKYC &amp; AFASA Evidence PDF</li>
+              <strong style="font-size:1.1rem;">Freemium</strong>
+              <div class="price-num">&#8369;0</div>
+              <p style="font-size:0.86rem; color:var(--text-muted);">per month &bull; Casual buyers &amp; sellers</p>
+              <ul class="price-features">
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span>Up to <strong>&#8369;10,000/day</strong> limit</span></li>
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span><strong data-rate="FREEMIUM_RATE"></strong> fee per deal (<strong data-rate="LARGE_DEAL_RATE"></strong> on deals at or above <span data-config="THRESHOLD">&#8369;15,000</span>)</span></li>
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span>First <strong><span data-config="FREE_DEALS">3</span> deals/month free</strong></span></li>
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span>Identity checks &amp; 1-page dispute evidence report</span></li>
               </ul>
             </div>
-            <a href="./" class="btn btn-outline">Start Free Prototype</a>
+            <a href="./" class="btn btn-outline" data-app-link>Start Free Prototype <span class="btn-arrow">&rarr;</span></a>
           </div>
 
           <div class="price-card pro">
+            <span class="popular-ribbon">Popular</span>
             <div>
-              <strong style="font-size: 1.1rem;">BantayBayad Pro</strong>
-              <div class="price-amount">&#8369;299</div>
-              <div class="price-sub">per month &bull; Built for active resellers &amp; MSMEs</div>
-              <ul class="price-list">
-                <li>&#10003; Up to <strong>&#8369;50,000/day</strong> limit</li>
-                <li>&#10003; Reduced <strong>1.0% fee</strong> (drops to <strong>0.5%</strong> on &#8369;15k+ deals)</li>
-                <li>&#10003; 10 free deals every month</li>
-                <li>&#10003; Priority AFASA dispute resolution</li>
+              <strong style="font-size:1.1rem;">BantayBayad Pro</strong>
+              <div class="price-num">&#8369;299</div>
+              <p style="font-size:0.86rem; color:rgba(255,255,255,0.78);">per month &bull; Active resellers &amp; MSMEs</p>
+              <ul class="price-features">
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span>Up to <strong>&#8369;50,000/day</strong> limit</span></li>
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span>Reduced <strong data-rate="PRO_RATE"></strong> fee (<strong data-rate="LARGE_DEAL_RATE"></strong> on deals at or above <span data-config="THRESHOLD">&#8369;15,000</span>)</span></li>
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span><strong><span data-config="PRO_FREE_DEALS">10</span> free deals</strong> every month</span></li>
+                <li><span class="feature-check" aria-hidden="true">&#10003;</span> <span>Priority dispute support</span></li>
               </ul>
             </div>
-            <a href="./" class="btn" style="background: #fff; color: var(--primary);">Try Pro in Prototype</a>
+            <a href="./" class="btn btn-white" data-app-link>Try Pro in Prototype <span class="btn-arrow">&rarr;</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section style="padding-top: 16px;">
+    <!-- ======================================================================
+         FAQ ACCORDION
+         ====================================================================== -->
+    <section id="faq" class="section-white">
       <div class="container">
-        <div class="cta-box">
-          <h2>Ready to see BantayBayad in action?</h2>
-          <p>Test our interactive dual-device escrow prototype—complete with live QR sharing, biometric liveness scan, and 1-page AFASA PDF export.</p>
-          <a href="./" class="btn" style="background: #fff; color: var(--primary); padding: 14px 28px;">Open Live Prototype &rarr;</a>
+        <div class="section-head reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2>Common questions</h2>
+          <p>Everything buyers and sellers ask before locking their first deal.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" aria-expanded="true">
+              <span>Does the prototype hold real money?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              No. This is a prototype with simulated transactions. It does not hold or move real money and does not guarantee reimbursement.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What if an item does not arrive or is not as described?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              The prototype previews a way to organize transaction details into a 1-page dispute evidence report. It is not a legal determination or a guarantee of recovery.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What identity checks are shown?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              The prototype shows a PhilSys or government ID check and a liveness step. Supported IDs and verification providers will depend on the final service.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How does the tiered fee work?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              Freemium includes <span data-config="FREE_DEALS">3</span> free deals each month. After that, the sample fees are <span data-rate="FREEMIUM_RATE"></span> for Freemium and <span data-rate="PRO_RATE"></span> for Pro. Deals at or above <span data-config="THRESHOLD">&#8369;15,000</span> use the <span data-rate="LARGE_DEAL_RATE"></span> large-deal rate. These are sample launch-tier figures.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FINAL CTA
+         ====================================================================== -->
+    <section>
+      <div class="container">
+        <div class="final-cta reveal">
+          <h2>Ready to try a more thoughtful way to trade?</h2>
+          <p>Explore the BantayBayad prototype, tap through a sample deal, and see how a 1-page dispute evidence report could bring details together.</p>
+          <a href="./" class="btn btn-white" data-app-link>
+            Try the Prototype <span class="btn-arrow">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -725,8 +2892,438 @@
 
   <footer>
     <div class="container">
-      <strong>BantayBayad</strong> &mdash; Western Visayas / Iloilo City Prototype &bull; Compliant with Republic Act No. 12010 (AFASA)
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#fff; font-family:var(--font-display); font-size:1.05rem;">BantayBayad</strong>
+          <span class="footer-tagline">Protektado ang Pera, Sigurado ang Benta</span>
+          <span style="display:block; margin-top:12px;">Built by <strong class="fiv-wordmark"><span class="fiv">FIV</span><span class="dev">.dev</span></strong></span>
+          <a class="footer-contact" href="https://www.fivdevelopers.com">www.fivdevelopers.com</a>
+          <a class="footer-contact" href="mailto:fiv.dev@gmail.com">fiv.dev@gmail.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="#see-app">See the App</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="./" data-app-link>Try the Prototype</a>
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:rgba(255,255,255,0.58);">
+        Prototype in beta testing. Transactions are simulated. Designed for AFASA (RA 12010) reporting; not legal advice.
+      </p>
     </div>
   </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Change PROTOTYPE_URL if your live app is hosted elsewhere
+    // =========================================================================
+    const FEE_CONFIG = Object.freeze({
+      FREE_DEALS: 3,
+      PRO_FREE_DEALS: 10,
+      FREEMIUM_RATE: 0.015,
+      PRO_RATE: 0.01,
+      LARGE_DEAL_RATE: 0.005,
+      THRESHOLD: 15000
+    });
+
+    // Replace these paths when you add the final brand and team assets.
+    const BRAND_LOGO_PATH = './assets/logo-cap-b.png';
+    const TEAM_PHOTO_PATH = './assets/team.jpg';
+    const PROTOTYPE_URL = 'https://vincenttamano.github.io/bantaybayad/';
+
+    const formatCurrency = (amount, decimals = 0) => '₱' + Number(amount).toLocaleString('en-PH', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+    const formatRate = (rate) => (rate * 100).toLocaleString('en-PH', { maximumFractionDigits: 2 }) + '%';
+
+    function applyPricingConfig(root = document) {
+      root.querySelectorAll('[data-config]').forEach((el) => {
+        const key = el.dataset.config;
+        if (key === 'THRESHOLD') {
+          el.textContent = formatCurrency(FEE_CONFIG.THRESHOLD);
+        } else if (Object.prototype.hasOwnProperty.call(FEE_CONFIG, key)) {
+          el.textContent = String(FEE_CONFIG[key]);
+        }
+      });
+      root.querySelectorAll('[data-rate]').forEach((el) => {
+        const key = el.dataset.rate;
+        if (Object.prototype.hasOwnProperty.call(FEE_CONFIG, key)) {
+          el.textContent = formatRate(FEE_CONFIG[key]);
+        }
+      });
+    }
+
+    applyPricingConfig();
+    document.querySelectorAll('[data-counter-config]').forEach((el) => {
+      const key = el.dataset.counterConfig;
+      if (Object.prototype.hasOwnProperty.call(FEE_CONFIG, key)) {
+        el.dataset.counter = String(FEE_CONFIG[key]);
+      }
+    });
+
+    function initializeBrandImages(root = document) {
+      root.querySelectorAll('[data-brand-image]').forEach((img) => {
+        if (img.dataset.initialized) return;
+        img.dataset.initialized = 'true';
+        const fallback = img.nextElementSibling;
+        const showFallback = () => {
+          img.hidden = true;
+          if (fallback) fallback.style.display = 'block';
+        };
+        img.addEventListener('error', showFallback, { once: true });
+        img.addEventListener('load', () => {
+          img.hidden = false;
+          if (fallback) fallback.style.display = 'none';
+        }, { once: true });
+        img.src = BRAND_LOGO_PATH;
+        if (img.complete) {
+          if (img.naturalWidth) {
+            img.hidden = false;
+            if (fallback) fallback.style.display = 'none';
+          } else {
+            showFallback();
+          }
+        }
+      });
+    }
+
+    initializeBrandImages();
+
+    const teamPhoto = document.querySelector('[data-team-photo]');
+    const teamPhotoFallback = document.querySelector('[data-team-photo-fallback]');
+    if (teamPhoto) {
+      teamPhoto.addEventListener('load', () => {
+        teamPhoto.hidden = false;
+        if (teamPhotoFallback) teamPhotoFallback.hidden = true;
+      }, { once: true });
+      teamPhoto.addEventListener('error', () => {
+        teamPhoto.hidden = true;
+        if (teamPhotoFallback) teamPhotoFallback.hidden = false;
+      }, { once: true });
+      teamPhoto.src = TEAM_PHOTO_PATH;
+      if (teamPhoto.complete && teamPhoto.naturalWidth) {
+        teamPhoto.hidden = false;
+        if (teamPhotoFallback) teamPhotoFallback.hidden = true;
+      }
+    }
+
+    document.querySelectorAll('[data-app-link]').forEach((el) => {
+      el.setAttribute('href', PROTOTYPE_URL);
+    });
+
+    // 1. Sticky Navbar + Scroll Progress + Parallax Blobs + Timeline Fill
+    const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const blobs = document.querySelectorAll('[data-parallax]');
+    const timelineWrap = document.getElementById('timelineWrap');
+    const timelineFill = document.getElementById('timelineFill');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollProgress && docHeight > 0) {
+        scrollProgress.style.width = Math.min(100, (y / docHeight) * 100) + '%';
+      }
+      if (navbar) {
+        navbar.classList.toggle('scrolled', y > 24);
+      }
+      blobs.forEach((blob) => {
+        const speed = parseFloat(blob.dataset.parallax || '0');
+        blob.style.transform = `translate3d(0, ${y * speed}px, 0)`;
+      });
+      if (timelineWrap && timelineFill) {
+        const rect = timelineWrap.getBoundingClientRect();
+        const viewH = window.innerHeight;
+        const progress = Math.max(0, Math.min(1, (viewH * 0.65 - rect.top) / rect.height));
+        timelineFill.style.height = (progress * 100) + '%';
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // 2. Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (menuToggle && mobileDrawer) {
+      menuToggle.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open menu');
+        });
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960 && mobileDrawer.classList.contains('open')) {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open menu');
+        }
+      });
+    }
+
+    // 3. IntersectionObserver Scroll Reveals & Number Counters
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('.reveal');
+
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.counter || '0', 10);
+      if (target === 0 || reducedMotion) {
+        el.textContent = String(target);
+        return;
+      }
+      let current = 0;
+      const stepTime = 24;
+      const steps = 25;
+      const inc = target / steps;
+      const timer = setInterval(() => {
+        current += inc;
+        if (current >= target) {
+          el.textContent = String(target);
+          clearInterval(timer);
+        } else {
+          el.textContent = String(Math.floor(current));
+        }
+      }, stepTime);
+    }
+
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll('[data-counter]').forEach(animateCounter);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => io.observe(el));
+
+      // Trigger hero counters immediately
+      document.querySelectorAll('.hero [data-counter]').forEach(animateCounter);
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+      document.querySelectorAll('[data-counter]').forEach((el) => {
+        el.textContent = el.dataset.counter || '0';
+      });
+    }
+
+    // 4. Hero Phone Live 4-Step Loop Animation
+    const loopSteps = document.querySelectorAll('#heroLoopSteps .loop-step');
+    const loopProgressFill = document.getElementById('loopProgressFill');
+    let loopIdx = 0;
+
+    if (loopSteps.length && !reducedMotion) {
+      setInterval(() => {
+        loopIdx = (loopIdx + 1) % loopSteps.length;
+        loopSteps.forEach((step, i) => {
+          step.classList.toggle('active', i === loopIdx);
+          step.classList.toggle('done', i < loopIdx);
+        });
+        if (loopProgressFill) {
+          loopProgressFill.style.width = ((loopIdx + 1) / loopSteps.length) * 100 + '%';
+        }
+      }, 2200);
+    }
+
+    // 5. "See the App" Tabbed Showcase
+    const showcaseData = [
+      {
+        badge: 'STEP 1 · IDENTITY CHECK',
+        html: `
+          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;">
+            <span class="status-label ok">Verified</span>
+            <h4 style="font-size:0.9rem;margin:8px 0 4px;">ID check + liveness step</h4>
+            <p style="font-size:0.74rem;color:#5B6B8C;">A sample identity-check flow for both sides.</p>
+          </div>
+          <div style="background:#081A4D;color:#fff;border-radius:14px;padding:24px;text-align:center;">
+            <div style="width:64px;height:64px;border:2px dashed #6FB6FF;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:1.3rem;">&#128100;</div>
+            <div style="font-size:0.75rem;font-weight:700;color:#fff;">LIVENESS STEP</div>
+          </div>`
+      },
+      {
+        badge: 'STEP 2 · VAULT PAYMENT',
+        html: `
+          <div class="vault-banner">
+            <div class="vault-top">
+              <span class="guardian-seal">
+                <img data-brand-image src="./assets/logo-cap-b.png" alt="" />
+                <svg class="logo-fallback" viewBox="0 0 100 120" aria-hidden="true"><use href="#cap-b-mark"></use></svg>
+                <span>Verified guardian</span>
+              </span>
+              <span class="vault-pill">LOCKED</span>
+            </div>
+            <div style="font-size:1.3rem;font-weight:800;">&#8369;15,500.00</div>
+            <div style="font-size:0.7rem;opacity:0.8;"><span data-rate="LARGE_DEAL_RATE"></span> sample large-deal fee</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;font-size:0.76rem;">
+            <strong>Payment Rail:</strong> GCash / Maya / InstaPay QR Ph<br/>
+            <span style="color:#5B6B8C;">The prototype simulates funds held until the buyer responds.</span>
+          </div>`
+      },
+      {
+        badge: 'STEP 3 · COURIER TRACKING',
+        html: `
+          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:700;margin-bottom:6px;">
+              <span>Lalamove Telemetry</span>
+              <span style="color:#0636B8;">Sample update</span>
+            </div>
+            <div style="font-size:0.82rem;font-weight:800;color:#0636B8;">Out for delivery</div>
+          </div>
+          <div style="background:#EAF4FF;border:1px solid #B9DFFF;border-radius:14px;padding:14px;text-align:center;">
+            <span style="font-size:0.68rem;font-weight:800;color:#0636B8;">24-HOUR INSPECTION WINDOW</span>
+            <div style="font-size:1.35rem;font-weight:800;color:#061046;margin-top:4px;font-family:monospace;">Sample timer</div>
+          </div>`
+      },
+      {
+        badge: 'STEP 4 · CHOOSE WHAT HAPPENS NEXT',
+        html: `
+          <div style="background:#EAF4FF;border:1px solid #B9DFFF;border-radius:14px;padding:14px;">
+            <div class="guardian-seal light">
+              <img data-brand-image src="./assets/logo-cap-b.png" alt="" />
+              <svg class="logo-fallback" viewBox="0 0 100 120" aria-hidden="true"><use href="#cap-b-mark"></use></svg>
+              <span>Verified guardian</span>
+            </div>
+            <p style="margin-top:8px;"><span class="status-label ok">Mutual approval</span></p>
+            <p style="font-size:0.72rem;color:#0B1437;margin-top:4px;">Both sides agree, and the sample flow shows funds released.</p>
+          </div>
+          <div style="background:#EAF4FF;border:1px solid #B9DFFF;border-radius:14px;padding:14px;">
+            <p><span class="status-label danger">Dispute filed</span></p>
+            <strong style="font-size:0.85rem;color:#0B1437;display:block;margin-top:8px;">Create a 1-page dispute evidence report</strong>
+            <p style="font-size:0.72rem;color:#0B1437;margin-top:4px;">Designed for AFASA (RA 12010) reporting.</p>
+          </div>`
+      }
+    ];
+
+    const showcaseTabs = document.querySelectorAll('.showcase-tab');
+    const showcaseScreen = document.getElementById('showcaseScreen');
+    const showcaseBadge = document.getElementById('showcaseBadge');
+
+    function setShowcaseStep(idx) {
+      const item = showcaseData[idx];
+      if (!item || !showcaseScreen) return;
+      showcaseTabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      showcaseScreen.classList.add('swapping');
+      setTimeout(() => {
+        if (showcaseBadge) showcaseBadge.textContent = item.badge;
+        showcaseScreen.innerHTML = item.html;
+        applyPricingConfig(showcaseScreen);
+        initializeBrandImages(showcaseScreen);
+        showcaseScreen.classList.remove('swapping');
+      }, reducedMotion ? 0 : 180);
+    }
+
+    showcaseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => setShowcaseStep(parseInt(tab.dataset.step || '0', 10)));
+    });
+    setShowcaseStep(0);
+
+    // 6. Interactive Escrow Simulator
+    const simStates = [
+      { badge: 'STEP 1 OF 5', title: 'Buyer starts a sample deal', desc: 'Choose a payment option in this demo flow. No real funds are moved.' },
+      { badge: 'STEP 2 OF 5', title: 'Payment appears in the vault', desc: 'The prototype shows the sample amount as held while the seller prepares the order.' },
+      { badge: 'STEP 3 OF 5', title: 'Seller shares a delivery update', desc: 'Follow a sample courier status and keep both sides updated along the way.' },
+      { badge: 'STEP 4 OF 5', title: 'Buyer checks the item', desc: 'The buyer has a sample 24-hour window to inspect the delivery and choose what happens next.' },
+      { badge: 'STEP 5 OF 5', title: 'Mutual approval or dispute filed', desc: 'The sample flow previews approval and release, or filing a dispute with a 1-page evidence report.' }
+    ];
+
+    let simIdx = 0;
+    const simPills = document.querySelectorAll('#simStepper .sim-pill');
+    const simStage = document.querySelector('.sim-stage');
+    const simBadge = document.getElementById('simBadge');
+    const simTitle = document.getElementById('simTitle');
+    const simDesc = document.getElementById('simDesc');
+    const simNextBtn = document.getElementById('simNextBtn');
+    const simResetBtn = document.getElementById('simResetBtn');
+    let simTransitionTimer;
+
+    function renderSim(idx) {
+      simIdx = idx;
+      const s = simStates[simIdx];
+      simPills.forEach((p, i) => {
+        p.classList.toggle('active', i === simIdx);
+        p.classList.toggle('done', i < simIdx);
+      });
+      const updateStage = () => {
+        if (simBadge) simBadge.textContent = s.badge;
+        if (simTitle) simTitle.textContent = s.title;
+        if (simDesc) simDesc.textContent = s.desc;
+        if (simNextBtn) {
+          simNextBtn.innerHTML = simIdx >= simStates.length - 1
+            ? 'Restart Demo <span class="btn-arrow">&rarr;</span>'
+            : 'Next Step <span class="btn-arrow">&rarr;</span>';
+        }
+        if (simStage) simStage.classList.remove('is-changing');
+      };
+
+      window.clearTimeout(simTransitionTimer);
+      if (!simStage || reducedMotion) {
+        updateStage();
+        return;
+      }
+      simStage.classList.add('is-changing');
+      simTransitionTimer = window.setTimeout(updateStage, 140);
+    }
+
+    simPills.forEach((pill) => {
+      pill.addEventListener('click', () => renderSim(parseInt(pill.dataset.sim || '0', 10)));
+    });
+    if (simNextBtn) {
+      simNextBtn.addEventListener('click', () => renderSim((simIdx + 1) % simStates.length));
+    }
+    if (simResetBtn) {
+      simResetBtn.addEventListener('click', () => renderSim(0));
+    }
+    renderSim(0);
+
+    // 7. Interactive Fee Calculator (rates and threshold live in FEE_CONFIG)
+    const feeSlider = document.getElementById('feeSlider');
+    const calcAmountLabel = document.getElementById('calcAmountLabel');
+    const calcFreeRate = document.getElementById('calcFreeRate');
+    const calcProRate = document.getElementById('calcProRate');
+    const calcFreeFee = document.getElementById('calcFreeFee');
+    const calcProFee = document.getElementById('calcProFee');
+
+    function updateFeeCalc() {
+      if (!feeSlider) return;
+      const amount = parseInt(feeSlider.value, 10);
+      const isLarge = amount >= FEE_CONFIG.THRESHOLD;
+      const freeRate = isLarge ? FEE_CONFIG.LARGE_DEAL_RATE : FEE_CONFIG.FREEMIUM_RATE;
+      const proRate = isLarge ? FEE_CONFIG.LARGE_DEAL_RATE : FEE_CONFIG.PRO_RATE;
+
+      if (calcAmountLabel) calcAmountLabel.textContent = formatCurrency(amount);
+      if (calcFreeRate) calcFreeRate.textContent = `(${formatRate(freeRate)} ${isLarge ? 'Large Deal' : 'Standard'})`;
+      if (calcProRate) calcProRate.textContent = `(${formatRate(proRate)} ${isLarge ? 'Large Deal' : 'Pro Rate'})`;
+      if (calcFreeFee) calcFreeFee.textContent = formatCurrency(amount * freeRate, 2);
+      if (calcProFee) calcProFee.textContent = formatCurrency(amount * proRate, 2);
+    }
+
+    if (feeSlider) {
+      feeSlider.addEventListener('input', updateFeeCalc);
+      updateFeeCalc();
+    }
+
+    // 8. FAQ Accordion
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      const btn = item.querySelector('.faq-q');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+  </script>
 </body>
 </html>
