@@ -102,6 +102,7 @@ export default function ReVerify() {
   }
 
   const total = txn.price + (txn.fee || 0);
+  const isBooking = txn.transactionType === 'reservation' || txn.transactionType === 'rental';
 
   return (
     <div className="p-3.5 sm:p-4 space-y-3 pb-6">
@@ -122,7 +123,7 @@ export default function ReVerify() {
       <Card className="!bg-primary/5 !border-primary/20 !p-3">
         <div className="text-xs space-y-1">
           <div className="flex justify-between">
-            <span className="text-text-muted">Item</span>
+            <span className="text-text-muted">{isBooking ? 'Place / room' : 'Item'}</span>
             <span className="font-semibold text-text truncate max-w-[180px]">{txn.itemName}</span>
           </div>
           <div className="flex justify-between">

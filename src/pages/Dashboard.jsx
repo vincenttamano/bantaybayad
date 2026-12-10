@@ -8,7 +8,7 @@ import {
 import { Button, Card, StatusChip, VerifiedBadge, EmptyState } from '../components/UI';
 import useStore from '../store/useStore';
 import translations from '../data/translations';
-import { PLANS, calculateEscrowFee } from '../data/seedData';
+import { getTransactionStatusLabel, PLANS, calculateEscrowFee } from '../data/seedData';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -223,12 +223,14 @@ export default function Dashboard() {
                         </div>
                         <div className="flex items-center gap-2 mt-0.5 text-[11px] text-text-muted">
                           <span>
-                            {txn.role === 'buyer' ? 'Buying from' : 'Selling to'} @{txn.counterparty}
+                            {txn.transactionType === 'reservation' || txn.transactionType === 'rental'
+                              ? `${txn.role === 'buyer' ? 'Booking with' : 'Hosting for'}`
+                              : (txn.role === 'buyer' ? 'Buying from' : 'Selling to')} @{txn.counterparty}
                           </span>
                         </div>
                         <div className="flex items-center justify-between mt-1.5">
                           <div className="flex items-center gap-1.5">
-                            <StatusChip status={txn.status} />
+                            <StatusChip status={txn.status} label={getTransactionStatusLabel(txn)} />
                             <span className="text-xs font-bold text-text">{formatCurrency(txn.price)}</span>
                           </div>
                           <span className="text-[10px] font-mono font-semibold text-slate-500">

@@ -10,10 +10,8 @@ import { Button } from './UI';
 import { generateShareableLink, pushToCloudStore } from '../services/syncService';
 
 export default function ShareDealModal({ isOpen, onClose, txn }) {
-  if (!isOpen || !txn) return null;
-
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState(txn.role === 'buyer' ? 'seller' : 'buyer');
+  const [activeTab, setActiveTab] = useState(txn?.role === 'buyer' ? 'seller' : 'buyer');
   const [copiedRole, setCopiedRole] = useState(null);
   const [showQr, setShowQr] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
@@ -22,7 +20,7 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
 
   // Push deal to cloud bus the moment modal opens so QR scan on fresh device works
   useEffect(() => {
-    if (!txn) return;
+    if (!isOpen || !txn) return;
     setCloudPushing(true);
     setCloudPushed(false);
     pushToCloudStore(txn)
@@ -33,16 +31,20 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
       .catch(() => {
         setCloudPushing(false);
       });
-  }, [txn?.id, txn?.status]);
+  }, [isOpen, txn?.id, txn?.status]);
+
+  useEffect(() => {
+    if (txn) setActiveTab(txn.role === 'buyer' ? 'seller' : 'buyer');
+  }, [txn?.id, txn?.role]);
 
   // Links with compact data payload embedded (guarantees immediate zero-DB load)
-  const buyerLink = generateShareableLink(txn.id, 'buyer', txn, 'full');
-  const sellerLink = generateShareableLink(txn.id, 'seller', txn, 'full');
+  const buyerLink = txn ? generateShareableLink(txn.id, 'buyer', txn, 'full') : '';
+  const sellerLink = txn ? generateShareableLink(txn.id, 'seller', txn, 'full') : '';
   const activeLink = activeTab === 'buyer' ? buyerLink : sellerLink;
 
   // Generate QR code locally as a clean data URL (works 100% offline, zero network error)
   useEffect(() => {
-    if (!activeLink) return;
+    if (!isOpen || !activeLink) return;
     QRCode.toDataURL(activeLink, {
       width: 250,
       margin: 1,
@@ -53,7 +55,7 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
     })
       .then((url) => setQrDataUrl(url))
       .catch((err) => console.error('Failed to generate QR data URL:', err));
-  }, [activeLink]);
+  }, [isOpen, activeLink]);
 
   const handleCopy = (link, role) => {
     navigator.clipboard.writeText(link);
@@ -64,6 +66,8 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
   const handleOpenWindow = (link) => {
     window.open(link, '_blank', 'noopener,noreferrer');
   };
+
+  if (!isOpen || !txn) return null;
 
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center p-3 bg-black/75 backdrop-blur-sm overflow-y-auto">
@@ -122,7 +126,7 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
               }`}
             >
               <Users className="w-3 h-3" />
-              Buyer Link
+              {txn.transactionType === 'reservation' || txn.transactionType === 'rental' ? 'Guest Link' : 'Buyer Link'}
             </button>
             <button
               onClick={() => setActiveTab('seller')}
@@ -133,7 +137,7 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
               }`}
             >
               <Smartphone className="w-3 h-3" />
-              Seller Link
+              {txn.transactionType === 'reservation' || txn.transactionType === 'rental' ? 'Host Link' : 'Seller Link'}
             </button>
           </div>
 
@@ -145,9 +149,17 @@ export default function ShareDealModal({ isOpen, onClose, txn }) {
             </div>
             <p className="text-[10px] text-text-secondary">
               {activeTab === 'seller' ? (
-                <><strong>For Seller:</strong> Open on Phone 2 to accept deal and dispatch package via courier.</>
+                txn.transactionType === 'reservation' || txn.transactionType === 'rental' ? (
+                  <><strong>For Host:</strong> Open on Phone 2 to confirm the booking and mark it complete after the stay.</>
+                ) : (
+                  <><strong>For Seller:</strong> Open on Phone 2 to accept the deal and dispatch the item via courier.</>
+                )
               ) : (
-                <><strong>For Buyer:</strong> Open on Phone 1 to deposit into escrow and confirm delivery satisfaction.</>
+                txn.transactionType === 'reservation' || txn.transactionType === 'rental' ? (
+                  <><strong>For Guest / renter:</strong> Open on Phone 1 to fund the booking and confirm completion afterward.</>
+                ) : (
+                  <><strong>For Buyer:</strong> Open on Phone 1 to deposit into escrow and confirm delivery satisfaction.</>
+                )
               )}
             </p>
           </div>

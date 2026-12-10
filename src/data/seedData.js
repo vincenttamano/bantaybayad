@@ -117,6 +117,18 @@ export const STATUS_LABELS = {
   DISPUTED: 'Disputed',
 };
 
+export function isBookingTransaction(txn) {
+  return txn?.transactionType === 'reservation' || txn?.transactionType === 'rental';
+}
+
+export function getTransactionStatusLabel(txn, status = txn?.status) {
+  if (isBookingTransaction(txn)) {
+    if (status === 'SHIPPED') return 'Booking confirmed';
+    if (status === 'DELIVERED') return 'Booking complete';
+  }
+  return STATUS_LABELS[status] || status;
+}
+
 export const STATUS_STEPS = ['DRAFT', 'REVERIFIED', 'FUNDED', 'SHIPPED', 'DELIVERED', 'RELEASED'];
 
 export const COURIER_STATUSES = ['Booked', 'Picked up', 'In transit', 'Delivered'];

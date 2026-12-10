@@ -176,6 +176,10 @@ export function encodeTransactionPayload(txn) {
     const payload = {
       id: txn.id,
       itemName: txn.itemName,
+      transactionType: txn.transactionType || 'item',
+      location: txn.location || '',
+      bookingStart: txn.bookingStart || '',
+      bookingEnd: txn.bookingEnd || '',
       price: txn.price,
       condition: txn.condition || 'Used',
       role: txn.role,

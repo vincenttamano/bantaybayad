@@ -70,6 +70,7 @@ const useStore = create((set, get) => ({
     const newTxn = {
       ...txn,
       id: txn.id || 'txn-' + Date.now().toString(36),
+      transactionType: txn.transactionType || 'item',
       status: txn.status || 'DRAFT',
       createdAt: txn.createdAt || new Date().toISOString(),
       updatedAt: txn.updatedAt || new Date().toISOString(),

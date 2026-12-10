@@ -1,17 +1,10 @@
 import React from 'react';
-import { STATUS_STEPS } from '../data/seedData';
+import { getTransactionStatusLabel, isBookingTransaction, STATUS_STEPS } from '../data/seedData';
 import { CheckCircle, Circle, AlertTriangle } from 'lucide-react';
 
-const STEP_LABELS = {
-  DRAFT: 'Draft',
-  REVERIFIED: 'Verified',
-  FUNDED: 'Funded',
-  SHIPPED: 'Shipped',
-  DELIVERED: 'Delivered',
-  RELEASED: 'Released',
-};
-
-export default function ProgressStepper({ currentStatus }) {
+export default function ProgressStepper({ currentStatus, transactionType = 'item' }) {
+  const transaction = { transactionType, status: currentStatus };
+  const isBooking = isBookingTransaction(transaction);
   const isDisputed = currentStatus === 'DISPUTED';
   const currentIdx = isDisputed
     ? STATUS_STEPS.indexOf('DELIVERED')
@@ -49,7 +42,11 @@ export default function ProgressStepper({ currentStatus }) {
                     : 'text-text-muted'
                 }`}
               >
-                {STEP_LABELS[step] || step}
+                {isBooking && step === 'SHIPPED'
+                  ? 'Booked'
+                  : isBooking && step === 'DELIVERED'
+                  ? 'Complete'
+                  : getTransactionStatusLabel(transaction, step)}
               </span>
             </div>
             {!isLast && (

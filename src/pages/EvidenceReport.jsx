@@ -161,7 +161,9 @@ function OfficialDisputeDocument({ txn, caseId, txnDate, postDate, currentDate, 
                   ₱{formatCurrency(totalAmount)}
                 </td>
                 <td className="p-1 text-left font-sans">
-                  <strong>{txn.itemName}</strong> ({txn.condition}) — Counterparty: @{txn.counterparty}
+                  <strong>{txn.itemName}</strong>
+                  {txn.condition ? ` (${txn.condition})` : ` (${txn.transactionType === 'reservation' ? 'Reservation' : 'Rental'})`}
+                  {' — Counterparty: @'}{txn.counterparty}
                 </td>
               </tr>
               <tr className="text-slate-500 bg-slate-50/50">
@@ -170,7 +172,9 @@ function OfficialDisputeDocument({ txn, caseId, txnDate, postDate, currentDate, 
                 <td className="border-r border-slate-400 p-0.5">&nbsp;</td>
                 <td className="border-r border-slate-400 p-0.5">&nbsp;</td>
                 <td className="p-0.5 text-left text-[7.5px] italic text-slate-600">
-                  Courier: Lalamove Western Visayas (Iloilo Business Park Hub, Mandurriao to Jaro, Waybill #{txn.trackingId || 'LLM-ILO-78432'})
+                  {txn.transactionType === 'reservation' || txn.transactionType === 'rental'
+                    ? `Booking location: ${txn.location || 'Not provided'} · ${txn.bookingStart || 'Start not set'} to ${txn.bookingEnd || 'End not set'}`
+                    : `Courier: ${txn.courier || 'Courier'} (Tracking #${txn.trackingId || 'Not provided'})`}
                 </td>
               </tr>
             </tbody>

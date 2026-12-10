@@ -1,10 +1,10 @@
 import React from 'react';
 
-export function StatusChip({ status }) {
+export function StatusChip({ status, label = status }) {
   const chipClass = `chip-${status.toLowerCase()}`;
   return (
     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${chipClass}`}>
-      {status}
+      {label}
     </span>
   );
 }

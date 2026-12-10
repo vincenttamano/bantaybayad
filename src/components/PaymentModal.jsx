@@ -284,7 +284,11 @@ export default function PaymentModal({ isOpen, onClose, txn, onPaymentSuccess })
                 ₱{totalAmount.toLocaleString('en-PH', { minimumFractionDigits: 2 })} Vaulted in Escrow!
               </h3>
               <p className="text-xs text-slate-600 max-w-xs mx-auto mt-1 leading-relaxed">
-                Your payment is safely vaulted. Seller <strong>@{txn.counterparty}</strong> has been notified to dispatch the package via courier. Funds will not be released until you confirm delivery satisfaction.
+                {txn.transactionType === 'reservation' || txn.transactionType === 'rental' ? (
+                  <>Your payment is safely vaulted. Host <strong>@{txn.counterparty}</strong> can confirm your booking. No delivery is needed.</>
+                ) : (
+                  <>Your payment is safely vaulted. Seller <strong>@{txn.counterparty}</strong> has been notified to dispatch the package via courier. Funds will not be released until you confirm delivery satisfaction.</>
+                )}
               </p>
             </div>
 
